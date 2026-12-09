@@ -70,13 +70,13 @@
 \begin{abstract}
 Two companion studies in the coupled $\Z_2^L$ transfer-slice programme left the same structural gap from opposite ends: strict eigenvalue separation $|\mu|<\lambda$ yields no operator-norm modulus on the fluctuation sector $v^\perp$, while the transfer-bridge decay theorem required an undischarged contraction hypothesis. Version~1 of \texttt{ARR-2026-1A7WS4SDF0894BPS} wrapped Mathlib's finite-dimensional Hermitian spectral theorem to construct $\specGap<\lambda$ and an existence-characterized decay threshold $N_0$, but omitted the physical model definitions, left the spatial coupling $\gamma$ unquantified in theorem statements, relied on unlinked external preprints, and left the numerical collapse $\specRatio(L)\to 1$ unexplained.
 
-This self-contained Version~2 completely rebuilds both the mathematical development and the verification artifact into a standalone zero-Mathlib Lean~4.36.0 project (52~audited headline declarations across \texttt{ModulusCore.lean} and \texttt{CoupledZ2Slice.lean}, \texttt{-DwarningAsError=true}, 0~\texttt{sorry}, 0~\texttt{native\_decide}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}), corroborated by an AST-audited zero-floating-point Python/SymPy suite (6~exact suites, 8/8 \texttt{pytest -W error}) in public MIT repository \url{https://github.com/lluiseriksson/fluctuation-operator-modulus-v2} (tag \texttt{v1.0.0}). Six self-contained results establish the complete fluctuation-sector modulus theory:
+This self-contained Version~2 completely rebuilds both the mathematical development and the verification artifact into a standalone zero-Mathlib Lean~4.36.0 project (52~audited headline declarations across \texttt{ModulusCore.lean} and \texttt{CoupledZ2Slice.lean}, \texttt{-DwarningAsError=true}, 0~\texttt{sorry}, 0~\texttt{native\_decide}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}), corroborated by an AST-audited zero-floating-point Python/SymPy suite (6~exact suites, 8/8 \texttt{pytest -W error}) in public MIT repository \url{https://github.com/lluiseriksson/fluctuation-operator-modulus-v2} (tag \texttt{v1.0.1}). Six self-contained results establish the complete fluctuation-sector modulus theory:
 \begin{enumerate}[leftmargin=*,nosep]
   \item \textbf{Self-Contained Transfer Bridge (All $N\ge 0$) \& Algebraic Perron Simplicity:} Over any linearly ordered field $F$ (constructively inhabited by exact rationals $\Q_{\mathrm{field}}$), we define the $(N+1)$-slice Gibbs path sum $W_N$ (with boundary weight $w=s^2$ entering once at $N=0$), prove $\sum_X A(X_0)B(X_N)W_N(X)=\langle sA,K^N(sB)\rangle$ for all $N\ge 0$, and give a 12-line self-contained proof that every nonzero eigenvector of a strictly positive kernel $K>0$ with Perron pair $(v,\lambda)$ satisfies $|\mu|\le\lambda$, with $|\mu|=\lambda\implies \mu=\lambda$ and $u\propto v$ (no reliance on external preprints).
   \item \textbf{Fluctuation-Sector Modulus, Sharpness Dichotomy \& Rayleigh Separation:} Within a square-root-free orthogonal spectral decomposition interface, we prove $0\le\specGap<\lambda$, $\specRatio=\specGap/\lambda<1$, $\|K^N u\|^2\le\specGap^{2N}\|u\|^2$ on $v^\perp$, the complete $n\ge 2$ sharpness dichotomy ($\specGap>0$ vs.\ $\specGap=0$), the \texttt{IsGreatest} characterization of squared norm ratios, and a constructive all-rational indefinite witness $K_{\mathrm{neg}}=\bigl(\begin{smallmatrix}1&3\\3&1\end{smallmatrix}\bigr)$ ($\lambda=4$, $\mu_2=-2$, $\specGap=2$) demonstrating both Rayleigh-quotient separation ($-2<2$) and odd-$N$ partition-function oscillation.
   \item \textbf{Constructive Algebraic Threshold, PSD Zero-Threshold Sharpening \& Unconditional Connected Covariance:} Via Bernoulli's inequality $r^N(1+N(1-r))\le 1$, we replace Version~1's existence-only threshold with the explicit observable-independent rational threshold $N_0^{\mathrm{alg}}=\lceil 2\|u_b\|^2 / (c^2(1-\specRatio))\rceil$ (with exact constant, removing Version~1's ``$+1$'' ambiguity). Whenever $K\succeq 0$, we prove $Z_N\ge c^2\lambda^N$ for \emph{all} $N\ge 0$ (zero threshold $N_0=0$, factor-2 sharper constant $1/c^2$) and prove an \emph{unconditional} connected-covariance bound $|\Cov_N(A,A)|\le(\|s\tilde A\|^2 Z_0/c^4)\,\specRatio^N$ for \emph{arbitrary} observables $A$ without knowing $v$.
   \item \textbf{Walsh--Hadamard Positive Definiteness of $K_{L,\beta,\gamma}$ for All $L\ge 0$:} Explicitly parameterizing the coupled $\Z_2^L$ slice by $(L,p,q,s)$ (with $p=e^\beta>q=e^{-\beta}>0$ and spatial dressing $s_\gamma(\sigma)=e^{\gamma E_{\mathrm{sp}}(\sigma)/2}$ for both periodic ring and open chain), we prove by Kronecker induction that $J_{L,p,q}\succeq (p-q)^L I\succ 0$, hence $K_{L,p,q,s}=D_s J_{L,p,q} D_s\succ 0$ for every $L\ge 0$, $\beta>0$, and arbitrary $s>0$. Consequently, the zero-threshold ($N_0=0$) and connected-covariance theorems apply unconditionally to every coupled $\Z_2^L$ slice, while at $\gamma=0$ we recover the volume-uniform bound $\specRatio(J_{L,p,q})\le(p-q)/(p+q)=\tanh\beta$.
-  \item \textbf{$\Z_2$ Parity Symmetry, Parity--Dirichlet \& Strong-Coupling Lower Bounds, and Harmonic-Mean Ostrowski Upper Bound:} We prove Perron vacuum evenness $v(\flip(x))=v(x)$, automatic orthogonality of every odd observable ($A(\flip(x))=-A(x)\implies sA\perp v$), the exact Parity--Dirichlet lower bound on $\specRatio$, the Frobenius--odd-trial strong-coupling lower bound $\specRatio\ge\frac{p^L-q^L}{p^L+q^L+(2^L-2)\varepsilon p^L}$ for all $L\ge 2$, and the Harmonic-Mean Ostrowski Congruence Upper Bound $\specRatio(D_s J D_s)\le \frac{w_{\max}}{H(w)}\frac{p-q}{p+q}$, which strictly beats Birkhoff's $\tanh(\beta L)$ in the weak- and scaled-coupling regimes.
+  \item \textbf{$\Z_2$ Parity Symmetry, Parity--Dirichlet \& Strong-Coupling Lower Bounds, and Harmonic-Mean Ostrowski Upper Bound:} We prove Perron vacuum evenness $v(\flip(x))=v(x)$, automatic orthogonality of every odd observable ($A(\flip(x))=-A(x)\implies sA\perp v$), the exact Parity--Dirichlet lower bound on $\specRatio$, the Frobenius--odd-trial strong-coupling lower bound $\specRatio\ge\frac{p^L-q^L}{p^L+q^L+(2^L-2)\varepsilon p^L}$ for all $L\ge 2$ (where $\varepsilon\ge \max_{y\notin\{0,2^L-1\}} w(y)/w_0$ is the excited-state weight ratio), and the Harmonic-Mean Ostrowski Congruence Upper Bound $\specRatio(K_{L,p,q,s})\le \frac{w_{\max}}{H(w)}\frac{p-q}{p+q}$ (specializing the general bound $\frac{w_{\max}}{H(w)}\frac{\mu_{2,J}}{\lambda_J}$ for $D_s J D_s$), which strictly beats Birkhoff's $\tanh(\beta L)$ in the weak- and scaled-coupling regimes.
   \item \textbf{All-Rational $L=2$ Witness \& Phase-Boundary Diagnosis:} We formally instantiate \texttt{OrthogonalSpectralData} over $\Q_{\mathrm{field}}$ for the coupled $\Z_2^2$ witness $(p=7,q=4,s_+=4,s_-=1)$ with exact integer eigenvalues $(1089,528,33,16)$, $\specRatio=16/33$, $c^2=36450/1073$, and exact brute-force $N\in\{0,1,2,3\}$ path-sum checks, and diagnose Version~1's two numerical probes via Sturm-isolated rational intervals across the classical 2D Ising Kramers--Wannier curve $\sinh(2\beta)\sinh(2\gamma)=1$ (ordered collapse vs.\ disordered plateau $\tanh(\beta)e^{2\gamma}$).
 \end{enumerate}
 All claims are strictly scoped to finite-state symmetric positive kernels and finite-extent coupled $\Z_2^L$ transfer slices; no fixed-$\gamma$ volume-uniform interacting spectral gap, infinite-volume clustering, $\mathrm{SU}(N)$ gauge theory, continuum limit, or Yang--Mills mass gap is claimed.
@@ -108,16 +108,17 @@ Version~2 rebuilds the entire manuscript and formal artifact from the ground up 
 \centering
 \caption{Exact formalization and verification boundary for \texttt{ARR-2026-1A7WS4SDF0894BPS} v2.}
 \label{tab:boundary}
-\small
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{5.8cm} >{\raggedright\arraybackslash}p{5.5cm} @{}}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{5.3cm} >{\raggedright\arraybackslash}p{5.4cm} @{}}
 \toprule
 \textbf{Layer} & \textbf{Scope and Method} & \textbf{Exact Boundary / What Is Not Claimed} \\
 \midrule
 Standalone Lean~4.36.0 (\texttt{ModulusCore.lean}, \texttt{CoupledZ2Slice.lean}) &
-52 audited declarations over arbitrary linearly ordered fields \texttt{OrdField F} (inhabited by \texttt{QField}), \texttt{-DwarningAsError=true}, 0~\texttt{sorry}, 0~\texttt{native\_decide}, axioms strictly \texttt{[propext, Classical.choice, Quot.sound]}. &
+52 audited declarations over arbitrary linearly ordered fields \texttt{OrdField F} (inhabited by \texttt{QField}), \texttt{-DwarningAsError=true}, 0~\texttt{sorry}, 0~\texttt{native\us decide}, axioms strictly \texttt{[propext, Classical.choice, Quot.sound]}. &
 Abstract theorems take \texttt{OrthogonalSpectralData} as an explicit structure hypothesis (constructively inhabited over $\Q_{\mathrm{field}}$ for $K_{\mathrm{neg}}$ and the $L=2$ witness). Existence of the Perron vector and real eigenbasis over $\R$ is cited from classical matrix analysis \cite{horn_johnson,seneta}. \\
-\addlinespace[4pt]
-AST Zero-Float Python/SymPy (\texttt{src/exact\_verify.py}, \texttt{tests/}) &
+\addlinespace[5pt]
+AST Zero-Float Python/SymPy (\texttt{src/exact\us verify.py}, \texttt{tests/}) &
 6 exact suites using strictly \texttt{Fraction} and \texttt{sympy.Rational} / Sturm \texttt{Poly.intervals}; 0 AST float violations; 8/8 \texttt{pytest -W error}. &
 Exhaustive brute-force path sums cover $L=2$, $N\in\{0,1,2,3\}$; Sturm-isolated enclosures cover $L\in\{1,2,3,4\}$ for both periodic and open boundary conditions. \\
 \addlinespace[4pt]
@@ -458,7 +459,7 @@ For every spatial extent $L\ge 0$ and all $p,q\in F$:
   \[
     \langle u, J_{L,p,q}u\rangle \ge (p-q)^L\|u\|^2 \qquad (\forall u\in F^{2^L}),
   \]
-  and by congruence $\langle u, K_{L,p,q,s}u\rangle = \langle su, J_{L,p,q}(su)\rangle$, the coupled transfer operator $K_{L,p,q,s}=D_s J_{L,p,q} D_s$ is strictly positive definite for \emph{every} $L\ge 0$, every $p>q>0$ ($\beta>0$), and \emph{every} strictly positive spatial dressing $s>0$ (periodic or open, any $\gamma\in\R$). In particular, every eigenvalue $\mu_j$ of $K_{L,p,q,s}$ is strictly positive.
+  and by congruence $\langle u, K_{L,p,q,s}u\rangle = \langle su, J_{L,p,q}(su)\rangle$, the coupled transfer operator $K_{L,p,q,s}=D_s J_{L,p,q} D_s$ is strictly positive definite for \emph{every} $L\ge 0$, every $p>q>0$ ($\beta>0$), and \emph{every} strictly positive spatial dressing $s:\mathrm{Fin}(2^L)\to F$ with $s>0$ (in particular, at $L=0$ the base matrix is the $1\times 1$ scalar $K_{0,p,q,s}=(s(0)^2)>0$, while for every $L\ge 1$ this covers both periodic and open Ising dressings $s_\gamma$ at any $\gamma\in\R$). In particular, every eigenvalue $\mu_j$ of $K_{L,p,q,s}$ is strictly positive.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -470,8 +471,8 @@ Parts~(1) and (2) follow by Kronecker induction on $L$, splitting sums over $\ma
 \emph{(Lean~4: \texttt{coupled\us zero\us threshold\us decay}, \texttt{decoupled\us fluct\us bound\us uniform}.)}
 For every coupled $\Z_2^L$ slice with $p>q>0$ ($\beta>0$) and arbitrary $s>0$:
 \begin{enumerate}[leftmargin=*,nosep]
-  \item Both the factor-2 sharper fluctuation decay bound (with $N_0=0$) and the unconditional connected-covariance bound \eqref{eq:cov_decay} hold for \emph{every} $N\ge 0$.
-  \item In the decoupled limit $s\equiv 1$ ($\gamma=0$) with $L\ge 1$, every $y\perp\one$ satisfies $\langle y, J_{L,p,q}y\rangle \le (p+q)^{L-1}(p-q)\|y\|^2$, proving the volume-uniform rate $\specRatio(J_{L,p,q}) \le \frac{p-q}{p+q} = \tanh\beta$ for all $L\ge 1$.
+  \item Given \texttt{OrthogonalSpectralData} for $K_{L,p,q,s}$, both the factor-2 sharper fluctuation decay bound (Theorem~\ref{thm:psd}(2), with $N_0=0$) and the unconditional connected-covariance bound \eqref{eq:cov_decay} hold for \emph{every} $N\ge 0$.
+  \item In the decoupled limit $s\equiv 1$ ($\gamma=0$) with $L\ge 1$, every $y\perp\one$ satisfies $\langle y, J_{L,p,q}y\rangle \le (p+q)^{L-1}(p-q)\|y\|^2$, proving the volume-uniform rate $\specRatio(J_{L,p,q}) \le \frac{p-q}{p+q} = \tanh\beta$ for all $L\ge 1$ (with \texttt{OrthogonalSpectralData} constructively furnished by the Walsh--Hadamard eigenbasis of Theorem~\ref{thm:posdef}).
 \end{enumerate}
 \end{corollary}
 
@@ -483,7 +484,7 @@ Let $p>0$, $q>0$, and let $s>0$ be spin-flip invariant: $s(\flip(x)) = s(x)$ for
 \begin{enumerate}[leftmargin=*,nosep]
   \item \emph{(Strict vacuum evenness)} $v(\flip(x)) = v(x)$ for every $x\in\mathrm{Fin}(2^L)$.
   \item \emph{(Computable fluctuation observables)} For \emph{every} odd observable $A$ ($A(\flip(x))=-A(x)$, e.g.\ any single spin $\sigma_k$ or total magnetization $\sum_i\sigma_i$), $sA \perp v$ holds automatically without knowing $v$.
-  \item \emph{(Parity--Dirichlet variational lower bound)} For any odd sign function $\eta:\mathrm{Fin}(2^L)\to F$ with $\eta(x)^2=1$ and $\eta(\flip(x))=-\eta(x)$, the trial vector $u_\eta(x):=\eta(x)v(x)$ satisfies $u_\eta\perp v$, $\|u_\eta\|^2=\|v\|^2$, and
+  \item \emph{(Parity--Dirichlet variational lower bound)} Assume in addition that $K$ carries \texttt{OrthogonalSpectralData} (with Perron pair $(v,\lambda)$). For any odd sign function $\eta:\mathrm{Fin}(2^L)\to F$ with $\eta(x)^2=1$ and $\eta(\flip(x))=-\eta(x)$, the trial vector $u_\eta(x):=\eta(x)v(x)$ satisfies $u_\eta\perp v$, $\|u_\eta\|^2=\|v\|^2$, and
   \begin{equation}\label{eq:parity_dirichlet}
     \specRatio(K) \ge 1 - \frac{\sum_{x,y} K(x,y)\,v(x)\,v(y)\,\bigl(1 - \eta(x)\eta(y)\bigr)}{\lambda\,\|v\|^2}.
   \end{equation}
@@ -527,7 +528,7 @@ Let $J$ be any symmetric kernel on $\mathrm{Fin}\,n$ with $\langle \one, J\one\r
   \lambda(K) \ge H(w)\,\lambda_J, \qquad
   \specRatio(K) \le \frac{w_{\max}}{H(w)}\,\frac{\mu_{2,J}}{\lambda_J}.
 \]
-In particular, for every coupled $\Z_2^L$ slice with $L\ge 1$, $p>q>0$ ($\beta>0$), and $s>0$,
+In particular, for every coupled $\Z_2^L$ slice with $L\ge 1$, $p>q>0$ ($\beta>0$), and $s>0$ carrying \texttt{OrthogonalSpectralData},
 \begin{equation}\label{eq:coupled_ostrowski}
   \specRatio(K_{L,p,q,s}) \le \frac{w_{\max}}{H(w)}\,\frac{p-q}{p+q} = \frac{w_{\max}}{H(w)}\,\tanh\beta.
 \end{equation}
@@ -686,7 +687,7 @@ $L$ & Exact $\specRatio$ & Harm.\ Ostrowski & Naive Ostrowski & Birkhoff & $e^{\
 \label{sec:verification}
 %======================================================================
 
-All Lean~4.36.0 proofs, AST zero-float audits, exact SymPy/Fraction verification suites, tests, and figure generators are archived under the MIT license at \url{https://github.com/lluiseriksson/fluctuation-operator-modulus-v2} (release tag \texttt{v1.0.0}) with continuous integration verifying both the Lean build and the Python suite on every push and release tag.
+All Lean~4.36.0 proofs, AST zero-float audits, exact SymPy/Fraction verification suites, tests, and figure generators are archived under the MIT license at \url{https://github.com/lluiseriksson/fluctuation-operator-modulus-v2} (release tag \texttt{v1.0.1}) with continuous integration verifying both the Lean build and the Python suite on every push and release tag.
 
 \paragraph{Reproduction commands.}
 \begin{verbatim}

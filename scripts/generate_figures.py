@@ -124,7 +124,7 @@ def main() -> None:
 
     ax1.plot(gammas, [sat] * len(gammas), ":", color="#7f7f7f", lw=1.6, label=r"Saturation ceiling $\tanh(3\beta) \approx 0.9837$")
     ax1.plot(gammas, ex_g, "-", color="#1f4e79", lw=2.2, label=r"Exact $\mathrm{specRatio}(L=3, \beta=0.8, \gamma)$")
-    ax1.plot(gammas, lb_g, "--", color="#b22222", lw=2.0, label=r"Theorem 38 algebraic lower bound")
+    ax1.plot(gammas, lb_g, "--", color="#b22222", lw=2.0, label=r"Theorem 5.4 algebraic lower bound")
     ax1.fill_between(gammas, lb_g, [sat] * len(gammas), color="#1f4e79", alpha=0.09)
     ax1.set_xlabel(r"Spatial coupling $\gamma$ ($L=3$, periodic ring, $\beta=0.8$)")
     ax1.set_ylabel(r"Spectral ratio")
@@ -169,7 +169,7 @@ def main() -> None:
 
     ax2.semilogy(Ns, bnd_odd_gen, ":", color="#7f7f7f", lw=1.5, label=r"General bound $2\|sA\|^2 c^{-2}\rho^N$")
     ax2.semilogy(Ns, bnd_odd_psd, "--", color="#2e7d32", lw=1.8, label=r"PSD zero-threshold bound $\|sA\|^2 c^{-2}\rho^N$")
-    ax2.semilogy(Ns, corr_odd, "o-", color="#1f4e79", lw=2.0, ms=5.0, label=r"Exact $|\mathbb{E}_N[\sigma_1(0)\sigma_1(N)]|$")
+    ax2.semilogy(Ns, corr_odd, "o-", color="#1f4e79", lw=2.0, ms=5.0, label=r"Exact $|\mathbf{E}_N[\sigma_1(0)\sigma_1(N)]|$")
     ax2.semilogy(Ns, bnd_ev, "-.", color="#c55a11", lw=1.6, label=r"Connected bound $\|s\tilde{A}\|^2 Z_0 c^{-4}\rho^N$")
     ax2.semilogy(Ns, cov_ev, "D-", color="#b22222", lw=1.8, ms=4.5, label=r"Exact $|\mathrm{Cov}_N(\mathbf{1}_{++},\mathbf{1}_{++})|$")
     ax2.set_xlabel(r"Time separation $N$ ($L=2$ rational witness, $\rho = 16/33$)")

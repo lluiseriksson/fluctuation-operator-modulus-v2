@@ -2,7 +2,7 @@
 
 **Record:** `ARR-2026-1A7WS4SDF0894BPS` (Version 2)  
 **Author:** Lluis Eriksson, Independent Researcher, Östersund, Sweden (`editor@airr.science`)  
-**Repository:** https://github.com/lluiseriksson/fluctuation-operator-modulus-v2 (MIT License, tag `v1.0.0`)
+**Repository:** https://github.com/lluiseriksson/fluctuation-operator-modulus-v2 (MIT License, tag `v1.0.1`)
 
 ## Summary
 
