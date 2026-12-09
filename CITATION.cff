@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, Lean 4 formalization, or verification suite, please cite it as below."
+title: "The Modulus: Machine-Checked Fluctuation-Sector Operator Bounds, Positive-Definite Zero-Threshold Correlation Decay, Connected Cancellation, and Parity-Controlled Spectral Enclosures for the Coupled Z_2^L Transfer Slice"
+version: "2.0.0"
+date-released: "2026-12-09"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: "editor@airr.science"
+identifiers:
+  - type: url
+    value: "https://airr.science/papers/ARR-2026-1A7WS4SDF0894BPS/"
+repository-code: "https://github.com/lluiseriksson/fluctuation-operator-modulus-v2"
+license: "MIT"

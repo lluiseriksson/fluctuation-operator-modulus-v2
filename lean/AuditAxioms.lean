@@ -1,0 +1,66 @@
+/-
+  AuditAxioms.lean
+  Axiom dependency audit for all 42 headline declarations across
+  ModulusCore.lean and CoupledZ2Slice.lean (ARR-2026-1A7WS4SDF0894BPS v2).
+  Every declaration must depend strictly on Lean 4 core axioms
+  [propext, Classical.choice, Quot.sound] with ZERO sorryAx and ZERO native_decide.
+-/
+
+import ModulusCore
+import CoupledZ2Slice
+
+-- ModulusCore.lean (27 audited headline declarations)
+#print axioms FluctuationModulus.QField.instOrdFieldQField
+#print axioms FluctuationModulus.cauchy_schwarz_sq
+#print axioms FluctuationModulus.matVec_symm
+#print axioms FluctuationModulus.matPowAct_symm
+#print axioms FluctuationModulus.dressing_bridge_all_N
+#print axioms FluctuationModulus.partition_eq_quadForm
+#print axioms FluctuationModulus.perron_abs_eigval_le
+#print axioms FluctuationModulus.perron_strict_and_simple
+#print axioms FluctuationModulus.perron_non_top_strict_lt
+#print axioms FluctuationModulus.top_eigenmode_perp_zero
+#print axioms FluctuationModulus.non_top_eigenmode_perp_perron
+#print axioms FluctuationModulus.perp_invariant_eigen
+#print axioms FluctuationModulus.perp_invariant_pow
+#print axioms FluctuationModulus.OrthogonalSpectralData.specGap_nonneg
+#print axioms FluctuationModulus.OrthogonalSpectralData.specGap_lt_perron
+#print axioms FluctuationModulus.OrthogonalSpectralData.specRatio_lt_one
+#print axioms FluctuationModulus.OrthogonalSpectralData.normSq_iter_le_specGap
+#print axioms FluctuationModulus.OrthogonalSpectralData.normSq_act_le_specGap
+#print axioms FluctuationModulus.OrthogonalSpectralData.bilin_iter_bound_sq
+#print axioms FluctuationModulus.OrthogonalSpectralData.quadForm_fluct_abs_le
+#print axioms FluctuationModulus.OrthogonalSpectralData.exists_attaining_fluctuation
+#print axioms FluctuationModulus.OrthogonalSpectralData.specGap_sq_isGreatest
+#print axioms FluctuationModulus.OrthogonalSpectralData.quadForm_split
+#print axioms FluctuationModulus.OrthogonalSpectralData.partition_two_sided_bound
+#print axioms FluctuationModulus.OrthogonalSpectralData.bernoulli_pow_le
+#print axioms FluctuationModulus.OrthogonalSpectralData.explicit_algebraic_threshold_works
+#print axioms FluctuationModulus.OrthogonalSpectralData.gibbsCorr_decay_uniform_threshold
+#print axioms FluctuationModulus.OrthogonalSpectralData.psd_partition_lower_all_N
+#print axioms FluctuationModulus.OrthogonalSpectralData.psd_corr_decay_all_N
+#print axioms FluctuationModulus.OrthogonalSpectralData.connectedCov_shift_invariance
+#print axioms FluctuationModulus.OrthogonalSpectralData.connectedCov_diag_psd_all_N
+#print axioms FluctuationModulus.rayleigh_strictly_lt_specGap_witness
+
+-- CoupledZ2Slice.lean (15 audited headline declarations)
+#print axioms FluctuationModulus.z2Ker_pos
+#print axioms FluctuationModulus.z2Ker_symm
+#print axioms FluctuationModulus.z2Ker_flip_invar
+#print axioms FluctuationModulus.walsh_eigen_z2Ker
+#print axioms FluctuationModulus.walsh_quadForm_diag
+#print axioms FluctuationModulus.walsh_parseval
+#print axioms FluctuationModulus.z2Ker_posdef_all_L
+#print axioms FluctuationModulus.coupled_K_posdef_all_L
+#print axioms FluctuationModulus.coupled_K_evals_pos
+#print axioms FluctuationModulus.coupled_zero_threshold_decay
+#print axioms FluctuationModulus.decoupled_fluct_bound_uniform
+#print axioms FluctuationModulus.perron_even_under_flip
+#print axioms FluctuationModulus.odd_observable_perp_perron
+#print axioms FluctuationModulus.parity_dirichlet_lower_bound
+#print axioms FluctuationModulus.frobenius_perron_upper_bound
+#print axioms FluctuationModulus.strong_coupling_ratio_lower_bound
+#print axioms FluctuationModulus.harmonic_ostrowski_upper_bound
+#print axioms FluctuationModulus.coupled_harmonic_ostrowski_bound
+#print axioms FluctuationModulus.L2_rational_witness_spectral
+#print axioms FluctuationModulus.L2_rational_witness_values

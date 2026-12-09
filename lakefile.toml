@@ -1,0 +1,18 @@
+name = "fluctuation-operator-modulus"
+version = "2.0.0"
+defaultTargets = ["ModulusCore", "CoupledZ2Slice", "AuditAxioms"]
+
+[[lean_lib]]
+name = "ModulusCore"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "CoupledZ2Slice"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]

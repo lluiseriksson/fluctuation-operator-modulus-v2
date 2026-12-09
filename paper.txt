@@ -1,0 +1,1862 @@
+AIRR.SCIENCE · ARR-2026-1A7WS4SDF0894BPS v2 [Mathematical Physics] 2026-12-09
+
+The Modulus: Machine-Checked Fluctuation-Sector Operator
+Bounds, Positive-Definite Zero-Threshold Correlation Decay,
+Connected Cancellation, and Parity-Controlled Spectral
+Enclosures for the Coupled ZL2 Transfer Slice
+Lluis Eriksson
+Independent Researcher, Östersund, Sweden
+editor@airr.science
+Version 2 · December 9, 2026 · Record ARR-2026-1A7WS4SDF0894BPS
+
+Abstract
+Two companion studies in the coupled ZL
+2 transfer-slice programme left the same structural gap from opposite ends: strict eigenvalue separation |µ| < λ yields no operator-norm
+modulus on the fluctuation sector v ⊥ , while the transfer-bridge decay theorem required an
+undischarged contraction hypothesis. Version 1 of ARR-2026-1A7WS4SDF0894BPS wrapped
+Mathlib’s finite-dimensional Hermitian spectral theorem to construct specGap < λ and an
+existence-characterized decay threshold N0 , but omitted the physical model definitions, left the
+spatial coupling γ unquantified in theorem statements, relied on unlinked external preprints,
+and left the numerical collapse specRatio(L) → 1 unexplained.
+This self-contained Version 2 completely rebuilds both the mathematical development and the verification artifact into a standalone zero-Mathlib Lean 4.36.0 project
+(52 audited headline declarations across ModulusCore.lean and CoupledZ2Slice.lean,
+-DwarningAsError=true, 0 sorry, 0 native_decide, axioms strictly within [propext,
+Classical.choice, Quot.sound]), corroborated by an AST-audited zero-floating-point
+Python/SymPy suite (6 exact suites, 8/8 pytest -W error) in public MIT repository
+https://github.com/lluiseriksson/fluctuation-operator-modulus-v2 (tag v1.0.0).
+Six self-contained results establish the complete fluctuation-sector modulus theory:
+1. Self-Contained Transfer Bridge (All N ≥ 0) & Algebraic Perron Simplicity: Over
+any linearly ordered field F (constructively inhabited by exact rationals Qfield ), we define
+the (N + 1)-slice
+weight w = s2 entering once at
+P Gibbs path sum WN (with boundary
+N
+N = 0), prove X A(X0 )B(XN )WN (X) = ⟨sA, K (sB)⟩ for all N ≥ 0, and give a 12-line
+self-contained proof that every nonzero eigenvector of a strictly positive kernel K > 0 with
+Perron pair (v, λ) satisfies |µ| ≤ λ, with |µ| = λ =⇒ µ = λ and u ∝ v (no reliance on
+external preprints).
+2. Fluctuation-Sector Modulus, Sharpness Dichotomy & Rayleigh Separation:
+Within a square-root-free orthogonal spectral decomposition interface, we prove 0 ≤
+specGap < λ, specRatio = specGap/λ < 1, ∥K N u∥2 ≤ specGap2N ∥u∥2 on v ⊥ , the complete n ≥ 2 sharpness dichotomy (specGap > 0 vs. specGap = 0), the IsGreatest character
+ization of squared norm ratios, and a constructive all-rational indefinite witness Kneg = 13 31
+(λ = 4, µ2 = −2, specGap = 2) demonstrating both Rayleigh-quotient separation (−2 < 2)
+and odd-N partition-function oscillation.
+3. Constructive Algebraic Threshold, PSD Zero-Threshold Sharpening & Unconditional Connected Covariance: Via Bernoulli’s inequality rN (1 + N (1 − r)) ≤ 1,
+we replace Version 1’s existence-only threshold with the explicit observable-independent
+rational threshold N0alg = ⌈2∥ub ∥2 /(c2 (1 − specRatio))⌉ (with exact constant, removing
+Version 1’s “+1” ambiguity). Whenever K ⪰ 0, we prove ZN ≥ c2 λN for all N ≥ 0 (zero
+threshold N0 = 0, factor-2 sharper constant 1/c2 ) and prove an unconditional connectedcovariance bound |CovN (A, A)| ≤ (∥sÃ∥2 Z0 /c4 ) specRatioN for arbitrary observables A
+without knowing v.
+4. Walsh–Hadamard Positive Definiteness of KL,β,γ for All L ≥ 0: Explicitly parameβ
+−β
+terizing the coupled ZL
+> 0 and spatial dressing
+2 slice by (L, p, q, s) (with p = e > q = e
+sγ (σ) = eγEsp (σ)/2 for both periodic ring and open chain), we prove by Kronecker induction
+that JL,p,q ⪰ (p − q)L I ≻ 0, hence KL,p,q,s = Ds JL,p,q Ds ≻ 0 for every L ≥ 0, β > 0,
+and arbitrary s > 0. Consequently, the zero-threshold (N0 = 0) and connected-covariance
+
+1
+
+theorems apply unconditionally to every coupled ZL
+2 slice, while at γ = 0 we recover the
+volume-uniform bound specRatio(JL,p,q ) ≤ (p − q)/(p + q) = tanh β.
+5. Z2 Parity Symmetry, Parity–Dirichlet & Strong-Coupling Lower Bounds, and
+Harmonic-Mean Ostrowski Upper Bound: We prove Perron vacuum evenness
+v(flip(x)) = v(x), automatic orthogonality of every odd observable (A(flip(x)) = −A(x) =⇒
+sA ⊥ v), the exact Parity–Dirichlet lower bound on specRatio, the Frobenius–odd-trial
+L
+−q L
+strong-coupling lower bound specRatio ≥ pL +qLp+(2
+L −2)εpL for all L ≥ 2, and the Harmonicwmax p−q
+Mean Ostrowski Congruence Upper Bound specRatio(Ds JDs ) ≤ H(w)
+p+q , which strictly
+beats Birkhoff’s tanh(βL) in the weak- and scaled-coupling regimes.
+6. All-Rational L = 2 Witness & Phase-Boundary Diagnosis: We formally instantiate
+OrthogonalSpectralData over Qfield for the coupled Z22 witness (p = 7, q = 4, s+ = 4, s− =
+1) with exact integer eigenvalues (1089, 528, 33, 16), specRatio = 16/33, c2 = 36450/1073,
+and exact brute-force N ∈ {0, 1, 2, 3} path-sum checks, and diagnose Version 1’s two
+numerical probes via Sturm-isolated rational intervals across the classical 2D Ising Kramers–
+Wannier curve sinh(2β) sinh(2γ) = 1 (ordered collapse vs. disordered plateau tanh(β)e2γ ).
+All claims are strictly scoped to finite-state symmetric positive kernels and finite-extent coupled
+ZL
+2 transfer slices; no fixed-γ volume-uniform interacting spectral gap, infinite-volume clustering,
+SU(N ) gauge theory, continuum limit, or Yang–Mills mass gap is claimed.
+
+Contents
+1 Introduction, Revision Scope, and Formalization Boundary
+1.1 The two-sided debt and what Version 1 left unfinished . . . . . . . . . . . . . . . .
+1.2 Contributions of Version 2 and strict formalization boundary . . . . . . . . . . . .
+
+3
+3
+3
+
+2 Self-Contained Model, Transfer Bridge (All N ≥ 0), and Algebraic Perron
+Simplicity
+4
+2.1 General finite-state symmetric transfer systems over an ordered field . . . . . . . . 4
+2.2 Explicit coupled ZL
+6
+2 transfer-slice specialization . . . . . . . . . . . . . . . . . . . .
+2.3 Self-contained algebraic Perron simplicity and strict separation . . . . . . . . . . . 6
+3 Fluctuation-Sector Operator Modulus, Sharpness Dichotomy, and Rayleigh
+Separation
+7
+3.1 Square-root-free orthogonal spectral decomposition . . . . . . . . . . . . . . . . . . 7
+3.2 Complete sharpness dichotomy and the IsGreatest restricted norm . . . . . . . . 8
+3.3 Why norm ratios differ from Rayleigh quotients: concrete rational indefinite witness 9
+4 Constructive Thresholds, PSD Zero-Threshold Decay, and Unconditional Connected Covariance
+9
+4.1 Exact quadratic-form split and constructive algebraic threshold N0alg . . . . . . . . 9
+4.2 PSD zero-threshold (N0 = 0) sharpening and unconditional connected covariance . 10
+5 Coupled ZL
+2 Slice: Positive Definiteness, Parity Symmetry, and Two-Sided
+Spectral Enclosures
+11
+5.1 Walsh–Hadamard diagonalization and strict positive definiteness for all L ≥ 0 . . . 11
+5.2 Z2 spin-flip parity symmetry and the Parity–Dirichlet lower bound . . . . . . . . . 11
+5.3 General-L strong-coupling lower bound and Harmonic-Mean Ostrowski upper bound 12
+6 Exact L = 2 Spectral Structure, All-Rational Witness, and Quantitative Benchmarks
+13
+6.1 Exact L = 2 spectral resolution and machine-checked all-rational witness . . . . . . 13
+6.2 Sturm-isolated coupled benchmarks and 2D Ising phase-boundary diagnosis . . . . 14
+7 Formal Verification Inventory and Reproducibility
+
+2
+
+16
+
+8 Scope Limitations and Honest Boundaries
+
+1
+
+Introduction, Revision Scope, and Formalization Boundary
+
+1.1
+
+The two-sided debt and what Version 1 left unfinished
+
+17
+
+In the finite-extent coupled ZL
+2 transfer-slice programme [8, 7, 5], two complementary gaps
+emerged. Establishing strict eigenvalue separation |µ| < λ for every non-Perron eigenvalue µ
+of a finite-state symmetric strictly positive transfer operator K [7] does not by itself supply
+an operator-norm contraction bound on the fluctuation sector v ⊥ = {u : ⟨v, u⟩ = 0}, because
+finitely many strict inequalities require an orthonormal (or orthogonal) eigenbasis expansion
+plus geometric simplicity at λ to convert into a uniform norm inequality ∥Ku∥ ≤ specGap · ∥u∥.
+Conversely, the transfer-matrix bridge relating (N + 1)-slice Gibbs path sums to matrix elements
+√
+√
+⟨ wA, K N ( wB)⟩ [5] deduced geometric decay of normalized two-point functions only under an
+undischarged fluctuation-sector contraction hypothesis.
+Version 1 of the present record (ARR-2026-1A7WS4SDF0894BPS) closed that linear-algebraic
+bridge by wrapping Mathlib’s finite-dimensional Hermitian spectral theorem, proving specGap < λ,
+sharpness of ∥Ku∥ ≤ specGap∥u∥ via a case split at specGap = 0, and an existence-characterized
+observable-independent threshold N0 past which normalized two-point correlations decay at rate
+specRatioN = (specGap/λ)N . However, Version 1 suffered from four substantive limitations:
+1. Lack of self-containment and parameter mismatch: Version 1 never defined the state
+space ΩL = {−1, +1}L , the temporal kernel Jβ , the spatial weight wγ , the boundary conditions
+(periodic vs. open), the dressing map, or the N = 0 path-sum convention; its theorem
+statements quantified over (L, β, w) while its numerical tables varied an undefined second
+coupling γ ∈ {1.2, 0.4}.
+2. External dependency on companion preprints and opaque artifacts: Perron simplicity and strict separation were imported from unlinked companion preprints, and the Lean
+verification ledger cited only a bare commit hash without a public repository URL.
+3. Non-constructive threshold and suboptimal constant: The partition-function threshold
+N0 was only existence-characterized (via specRatioN → 0), the decay constant carried an
+ambiguous “+1” remark in prose, and the positive definiteness of the coupled ZL
+2 kernel
+(β > 0)—which eliminates the threshold completely (N0 = 0) and sharpens the constant by a
+factor of 2—was missed.
+4. Unexplained numerical collapse and unaddressed general observables: Version 1 only
+observed numerically that specRatio(L) collapsed toward 1 at (β, γ) = (0.8, 1.2) while remaining
+near 0.62 at (0.3, 0.4), without proving analytical lower or upper bounds on specRatio(L, β, γ)
+or identifying the 2D Ising phase boundary sinh(2β) sinh(2γ) = 1; moreover, its decay theorem
+required pre-orthogonalizing observables against the unknown Perron vector v.
+
+1.2
+
+Contributions of Version 2 and strict formalization boundary
+
+Version 2 rebuilds the entire manuscript and formal artifact from the ground up so that every
+definition, proof, witness, and numerical benchmark is self-contained inside this PDF and its
+companion public MIT repository [3]. To avoid any ambiguity between machine-checked theorems,
+exact symbolic/rational computations, and classical external context, Table 1 states the exact
+verification boundary.
+Relation to companion records. Companion records in the AIRR archive treat distinct facets of the same coupled ZL
+2 transfer-matrix family: ARR-2026-2YDE42KFDY8Y3AA0
+[8] proves Perron existence and equivariant vacuum enclosures, ARR-2026-6M8PMVHTMH8YZ9ND
+[1] proves cross-ratio gauge classification and Birkhoff projective-contraction obstructions
+(κ(TL,β,γ ) = tanh(βL)), ARR-2026-223XBWQ8PQ8Z2RDS [2] proves bond and site reflection positivity,
+3
+
+Table 1: Exact formalization and verification boundary for ARR-2026-1A7WS4SDF0894BPS v2.
+Layer
+
+Scope and Method
+
+Exact Boundary / What Is Not
+Claimed
+
+Standalone
+52 audited declarations over arbitrary
+Lean 4.36.0
+linearly ordered fields OrdField F
+(ModulusCore.lean, (inhabited by QField),
+CoupledZ2Slice.lean)
+-DwarningAsError=true, 0 sorry,
+0 native_decide, axioms strictly
+[propext, Classical.choice,
+Quot.sound].
+
+Abstract theorems take
+OrthogonalSpectralData as an
+explicit structure hypothesis
+(constructively inhabited over Qfield
+for Kneg and the L = 2 witness).
+Existence of the Perron vector and
+real eigenbasis over R is cited from
+classical matrix analysis [9, 13].
+
+6 exact suites using strictly Fraction
+AST Zero-Float
+Python/SymPy
+and sympy.Rational / Sturm
+(src/exact_verify.py,
+Poly.intervals; 0 AST float
+tests/)
+violations; 8/8 pytest -W error.
+
+Exhaustive brute-force path sums
+cover L = 2, N ∈ {0, 1, 2, 3};
+Sturm-isolated enclosures cover
+L ∈ {1, 2, 3, 4} for both periodic and
+open boundary conditions.
+
+Classical 2D Ising
+context (Section 6)
+
+Kramers–Wannier criticality
+sinh(2β) sinh(2γ) = 1 and
+Kaufman–Onsager disordered-phase
+limit tanh(β)e2γ [12, 11, 14].
+
+Cited strictly as physical
+interpretation of the phase
+dichotomy in Tables 3–4; not proved
+in Lean 4. No fixed-γ
+infinite-volume clustering or
+Yang–Mills claim is made.
+
+ARR-2026-3EXXMXJD119J1R6R [6] analyzes the decoupled uniform rate, and ARR-2026-151JHERTA88SSBWJ
+[4] treats block-constraint fluctuation reduction. The present paper is completely self-contained
+and focuses exclusively on the fluctuation-sector operator modulus specGap, constructive and zerothreshold correlation bounds, unconditional connected-covariance cancellation, Walsh–Hadamard
+positive definiteness, parity-controlled variational lower bounds, and Harmonic-Mean Ostrowski
+upper bounds that strictly outperform Birkhoff contraction in the weak- and scaled-coupling
+regimes.
+
+2
+
+Self-Contained Model, Transfer Bridge (All N ≥ 0), and Algebraic Perron Simplicity
+
+2.1
+
+General finite-state symmetric transfer systems over an ordered field
+
+Let F be any linearly ordered commutative field (formalized by the typeclass OrdField F extending
+Lean 4 core’s Lean.Grind.Field F, constructively witnessed by the exact rational quotient field
+QField in ModulusCore.lean). All theorems in
+p Sections 2–5 are square-root-free over F ; over R,
+they specialize immediately by setting s(x) = w(x) > 0.
+Definition 2.1 (Finite-state symmetric positive transfer system). Let n ≥ 1 and S = {0, 1, . . . , n−
+1} = Fin n. Endow F n with the standard Euclidean inner product and squared norm
+⟨u, v⟩ :=
+
+X
+
+u(x) v(x),
+
+∥u∥2 := ⟨u, u⟩ =
+
+x∈S
+
+X
+
+u(x)2 .
+
+x∈S
+
+Let J : S × S → F be symmetric (J(x, y) = J(y, x)) and strictly positive (J(x, y) > 0), and let
+s : S → F be a strictly positive dressing factor (s(x) > 0), defining the slice Boltzmann weight
+w(x) := s(x)2 > 0. The symmetrized transfer operator K : S × S → F and its action and powers
+are defined by
+K(x, y) := s(x) J(x, y) s(y) > 0,
+
+(Ku)(x) :=
+
+X
+y∈S
+
+4
+
+K(x, y) u(y),
+
+with K 0 u := u and K N +1 u := K(K N u). For any observable A : S → F , its dressing is
+(sA)(x) := s(x) A(x); the dressed constant observable is b := s1 = s.
+Because K(x, y) = K(y, x), exchanging finite summation order gives single-step self-adjointness
+⟨u, Kv⟩ = ⟨Ku, v⟩ (matVec_symm) and, by induction on N ≥ 0, iterated self-adjointness
+⟨u, K N v⟩ = ⟨K N u, v⟩ (matPowAct_symm). Moreover, the square-root-free Cauchy–Schwarz
+inequality ⟨u, v⟩2 ≤ ∥u∥2 ∥v∥2 (cauchy_schwarz_sq) holds over every OrdField F.
+Definition 2.2 (Exact (N + 1)-slice Gibbs path sum and N = 0 boundary convention). For
+every integer time separation N ≥ 0, define the (N + 1)-slice Boltzmann path weight on X =
+(X0 , . . . , XN ) ∈ S N +1 by
+W0 (X0 ) := w(X0 ),
+
+WN (X0 , . . . , XN ) :=
+
+N
+Y
+
+! N −1
+Y
+
+w(Xt )
+
+t=0
+
+!
+
+J(Xt , Xt+1 ) ,
+
+t=0
+
+with empty product equal to 1 at N = 0. For observables A, B : S → F , define the unnormalized
+two-point path sum inductively for all N ≥ 0 by
+P0 (A, B) :=
+
+X
+
+
+
+PN +1 (A, B) := PN A, y 7→
+
+A(x) B(x) w(x),
+
+x∈S
+
+X
+
+
+
+J(y, z) w(z) B(z) .
+
+z∈S
+
+The partition function is ZN := PN (1, 1) = X∈S N +1 WN (X) (so Z0 = x∈S w(x) = ∥b∥2 > 0).
+Whenever ZN > 0, the normalized Gibbs expectation and connected two-point covariance are
+P
+
+EN [A(X0 )B(XN )] :=
+
+PN (A, B)
+,
+ZN
+
+P
+
+CovN (A, B) := EN [A(X0 )B(XN )]−EN [A(X0 )] EN [B(XN )].
+
+Theorem 2.3 (Exact transfer-matrix dressing bridge for all N ≥ 0). (Lean 4: dressing_bridge_
+all_N, partition_eq_quadForm.) For every N ≥ 0 (including N = 0) and all observables
+A, B : S → F ,
+PN (A, B) = ⟨sA, K N (sB)⟩,
+ZN = ⟨b, K N b⟩.
+Proof. We proceed by induction on N ≥ 0 for arbitrary B. At N = 0, W0 (x) = w(x) = s(x)2
+enters once, and
+P0 (A, B) =
+
+A(x) B(x) s(x)2 =
+
+X
+x∈S
+
+(s(x)A(x))(s(x)B(x)) = ⟨sA, K 0 (sB)⟩.
+
+X
+x∈S
+
+For the inductive step N → N + 1, set B ′ (y) :=
+(sB ′ )(y) = s(y)
+
+X
+
+J(y, z) s(z)2 B(z) =
+
+z∈S
+
+X
+
+2
+z∈S J(y, z) s(z) B(z). Then
+
+P
+
+(s(y)J(y, z)s(z))(s(z)B(z)) = (K(sB))(y).
+
+z∈S
+
+By the induction hypothesis applied to B ′ and commutativity K N (Ku) = K N +1 u,
+PN +1 (A, B) = PN (A, B ′ ) = ⟨sA, K N (sB ′ )⟩ = ⟨sA, K N (K(sB))⟩ = ⟨sA, K N +1 (sB)⟩.
+Setting A = B = 1 yields ZN = ⟨b, K N b⟩.
+Remark 2.4 (Resolution of Version 1’s N = 0 ambiguity). Theorem 2.3 makes explicit why
+N = 0 requires no special case: the (N + 1)-slice system at N = 0 consists of a single spatial slice
+P
+X0 weighted once by w(X0 ) = s(X0 )2 , matching ⟨sA, K 0 (sB)⟩ = x w(x)A(x)B(x) identically.
+This identity is also cross-checked by exhaustive brute-force enumeration in test_N0_boundary_
+weight_convention.
+
+5
+
+2.2
+
+Explicit coupled ZL2 transfer-slice specialization
+
+Fix a spatial extent L ≥ 1 and let the slice configuration space be ΩL = {−1, +1}L of cardinality
+
+n = 2L , indexed bijectively by x ∈ Fin(2L ) via binary spins σi (x) := 2 ⌊x/2i ⌋ mod 2 − 1 ∈
+{−1, +1} for 0 ≤ i < L. The global spin-flip involution is flip(x) := 2L − 1 − x, which negates
+every bit (σi (flip(x)) = −σi (x)).
+Given a temporal coupling β ∈ R (parameterized algebraically by p := eβ > 0 and q := e−β > 0,
+with ferromagnetic temporal coupling corresponding to β > 0 ⇐⇒ p > q > 0) and a spatial
+coupling γ ∈ R:
+• The temporal Kronecker kernel is
+JL,p,q (x, y) :=
+
+L−1
+Y
+
+(
+
+i=0
+
+p
+q
+
+if σi (x) = σi (y),
+if σi (x) ̸= σi (y),
+
+over R : JL,β (σ, τ ) = exp β
+
+PL−1
+
+i=0 σi τi
+
+
+
+.
+
+• The spatial interaction energy is specified explicitly for both boundary conditions:
+0
+
+(
+per
+Esp
+(σ) :=
+
+PL−1
+
+i=0 σi σ(i+1) mod L
+
+(L = 1),
+(L ≥ 2),
+
+0
+
+(
+open
+Esp
+(σ) :=
+
+PL−2
+
+i=0 σi σi+1
+
+(L = 1),
+(L ≥ 2),
+
+giving spatial Boltzmann weight wγ (σ) := exp(γEsp (σ)) > 0, dressing sγ (σ) := exp( γ2 Esp (σ)) >
+0, and symmetrized coupled transfer operator
+KL,β,γ := Dsγ JL,β Dsγ ,
+
+KL,β,γ (σ, τ ) = sγ (σ) JL,β (σ, τ ) sγ (τ ) > 0.
+
+Note that for L = 2, the periodic ring counts both bonds (σ0 σ1 + σ1 σ0 = 2σ0 σ1 ), matching
+Version 1’s exact periodic numerical probes (λ ≈ 56.8946, specGap ≈ 52.3726, specRatio ≈
+0.920520 at β = 0.8, γ = 1.2), whereas the open chain has a single bond σ0 σ1 (λ ≈ 17.3679,
+specRatio ≈ 0.908247). Both boundary conditions are spin-flip invariant (sγ (flip(x)) = sγ (x)),
+and all Lean 4 theorems in CoupledZ2Slice.lean quantify explicitly over (L, p, q, s) so they apply
+uniformly to both boundary conditions and to any positive weight s > 0.
+
+2.3
+
+Self-contained algebraic Perron simplicity and strict separation
+
+Version 1 imported geometric simplicity of λ and strict separation |µ| < λ from external preprints
+[8, 7]. Both properties actually admit a 12-line elementary algebraic proof over any ordered field
+F , making the entire modulus development self-contained.
+Theorem 2.5 (Self-contained Perron simplicity and strict separation). (Lean 4: perron_abs_
+eigval_le, perron_strict_and_simple, perron_non_top_strict_lt.) Let K : S × S → F
+satisfy K(x, y) > 0 for all x, y ∈ S, and suppose (v, λ) is a Perron pair with v(x) > 0 for all x ∈ S
+and Kv = λv (which forces λ > 0). Let u ∈ F n be any nonzero vector satisfying Ku = µu. Then:
+1. |µ| ≤ λ.
+2. If |µ| = λ, then µ = λ (so −λ is excluded) and there exists α ̸= 0 such that u = αv (geometric
+simplicity for arbitrary eigenvectors).
+3. Consequently, if µ ̸= λ, then strictly |µ| < λ.
+Proof. Since u =
+̸ 0 and S is finite nonempty, choose x∗ ∈ S maximizing |u(x)|/v(x), and set
+∗
+M := |u(x )|/v(x∗ ) > 0. Then |u(y)| ≤ M v(y) for every y ∈ S, with equality at x∗ . Applying the
+triangle inequality and K(x∗ , y) > 0 yields
+|µ| M v(x∗ ) = |µu(x∗ )| =
+
+X
+
+K(x∗ , y) u(y) ≤
+
+y∈S
+
+X
+y∈S
+
+Dividing by M v(x∗ ) > 0 gives |µ| ≤ λ.
+
+6
+
+K(x∗ , y) |u(y)| ≤
+
+X
+y∈S
+
+K(x∗ , y) M v(y) = λ M v(x∗ ).
+(1)
+
+Now assume |µ| = λ. Then both inequalities in (1) must be equalities. Equality in
+P
+∗
+the second step gives
+y∈S K(x , y) (M v(y) − |u(y)|) = 0; since each summand is nonnegative and K(x∗ , y) > 0, we obtain |u(y)| = M v(y) > 0 for every y ∈ S. EqualP
+P
+∗
+ity in the first step gives | y K(x∗ , y)u(y)| =
+y |K(x , y)u(y)|, which forces all terms
+∗
+K(x , y)u(y)—and hence all u(y)—to have the same sign ε ∈ {−1, +1} (proved algebraically in
+finSum_triangle_eq_same_sign). Thus u(y) = εM v(y) for all y ∈ S. Setting α := εM ̸= 0,
+the eigen-equation gives µαv = K(αv) = λαv; evaluating at a nonzero coordinate gives
+(λ − µ)αv(x0 ) = 0, so µ = λ. Part (3) follows immediately from (1) and (2).
+Corollary 2.6 (Top-mode erasure and fluctuation invariance). (Lean 4: top_eigenmode_perp_
+zero, non_top_eigenmode_perp_perron, perp_invariant_pow.) Under the hypotheses of Theorem 2.5, assume in addition that K is symmetric. Then:
+1. (Top-mode erasure) If Ke = λe and ⟨v, u⟩ = 0, then ⟨e, u⟩ = 0.
+2. (Orthogonality of non-Perron modes) If Ke = µe with µ ̸= λ, then ⟨v, e⟩ = 0.
+3. (Unnormalized invariance) If ⟨v, u⟩ = 0, then ⟨v, K N u⟩ = 0 for all N ≥ 0.
+Proof. For (1), if e = 0 the claim is trivial; if e ̸= 0, Theorem 2.5(2) yields e = αv, so ⟨e, u⟩ =
+α⟨v, u⟩ = 0. For (2), symmetry gives µ⟨v, e⟩ = ⟨v, Ke⟩ = ⟨Kv, e⟩ = λ⟨v, e⟩, so (µ − λ)⟨v, e⟩ = 0,
+forcing ⟨v, e⟩ = 0. For (3), ⟨v, Ku⟩ = ⟨Kv, u⟩ = λ⟨v, u⟩ = 0, and induction gives all N ≥ 0.
+
+3
+
+Fluctuation-Sector Operator Modulus, Sharpness Dichotomy,
+and Rayleigh Separation
+
+3.1
+
+Square-root-free orthogonal spectral decomposition
+
+To keep the Lean 4 development completely free of Mathlib and square roots—so that rational transfer kernels instantiate the abstract theory directly over Qfield without irrational normalization—we
+package the finite-dimensional spectral theorem in the structure OrthogonalSpectralData n
+K: a symmetric strictly positive kernel K (n ≥ 1) equipped with a Perron pair (v, λ) (v > 0,
+Kv = λv), eigenvalues µ0 , . . . , µn−1 ∈ F , and nonzero eigenvectors e0 , . . . , en−1 ∈ F n (∥ej ∥2 > 0,
+Kej = µj ej ) satisfying the Parseval and iterated spectral bilinear identities
+∥u∥2 =
+
+n−1
+X
+
+⟨ej , u⟩2
+,
+∥ej ∥2
+j=0
+
+⟨u, K N w⟩ =
+
+n−1
+X
+
+µN
+j
+
+j=0
+
+⟨ej , u⟩ ⟨ej , w⟩
+∥ej ∥2
+
+(∀N ≥ 0, u, w ∈ F n ).
+
+Over R, the finite-dimensional real spectral theorem [9] supplies an orthonormal eigenbasis
+(∥ej ∥2 = 1) and Perron’s theorem [13] supplies (v, λ), so every real symmetric strictly positive
+kernel satisfies OrthogonalSpectralData. Over Qfield , Sections 3.3 and 6.1 construct explicit
+axiom-free inhabitants of OrthogonalSpectralData.
+Definition 3.1 (Fluctuation-sector operator modulus and relative contraction rate). Given
+OrthogonalSpectralData n K, define for each j ∈ Fin n the non-Perron spectral weight
+0
+if µj = λ,
+|µj | if µj ̸= λ,
+
+(
+
+νj :=
+
+specGap := max νj ,
+0≤j<n
+
+specRatio :=
+
+specGap
+.
+λ
+
+(In particular, when n = 1 every index satisfies µj = λ, so specGap = 0 and specRatio = 0; this
+resolves the n = 1 edge-case prose omission noted in Version 1.)
+Theorem 3.2 (Operator modulus contraction and bilinear decay). (Lean 4: specGap_lt_perron,
+specRatio_lt_one, normSq_iter_le_specGap, bilin_iter_bound_sq, quadForm_fluct_abs_
+le.) Let S be OrthogonalSpectralData n K. Then 0 ≤ specGap < λ and 0 ≤ specRatio < 1.
+
+7
+
+Furthermore, for every u ∈ v ⊥ (⟨v, u⟩ = 0), every arbitrary w ∈ F n , and every N ≥ 0:
+∥K N u∥2 ≤ specGap2N ∥u∥2 ,
+⟨u, K w⟩ ≤ specGap
+N
+
+2
+
+2N
+
+2
+
+(2)
+(3)
+
+2
+
+∥u∥ ∥w∥ ,
+
+⟨u, K N u⟩ ≤ specGapN ∥u∥2 .
+
+(4)
+
+Proof. For every j, either µj = λ (giving νj = 0 < λ) or µj ̸= λ, in which case Theorem 2.5(3)
+gives νj = |µj | < λ; taking the finite maximum yields 0 ≤ specGap < λ and 0 ≤ specRatio < 1.
+For any u ∈ v ⊥ , symmetry and Kej = µj ej give ⟨ej , K N u⟩ = µN
+j ⟨ej , u⟩, so Parseval yields
+∥K u∥ =
+N
+
+2
+
+n−1
+X
+j=0
+
+µ2N
+j
+
+⟨ej , u⟩2
+.
+∥ej ∥2
+
+Whenever µj = λ, Corollary 2.6(1) forces ⟨ej , u⟩ = 0, erasing the top term outright; whenever
+2N
+µj =
+̸ λ, |µj | ≤ specGap implies µ2N
+. Summing gives (2). Combining (2) with selfj ≤ specGap
+N
+N
+adjointness ⟨u, K w⟩ = ⟨K u, w⟩ and Cauchy–Schwarz gives (3). Finally, applying the triangle
+P
+2
+2
+inequality directly to ⟨u, K N u⟩ = j: µj ̸=λ µN
+j ⟨ej , u⟩ /∥ej ∥ gives (4) without square roots.
+Remark 3.3 (Sub-Perron growth vs. relative decay). As emphasized in Version 1, specGap < λ
+does not imply specGap < 1: for the unnormalized coupled kernel at L = 2, β = 0.8, γ = 1.2
+(periodic), λ ≈ 56.8946 and specGap ≈ 52.3726, so specGapN grows exponentially with N .
+Inequality (2) controls sub-Perron growth; true exponential decay is governed by the relative
+rate specRatio = specGap/λ < 1 after normalizing by λN (or by the partition function ZN in
+Section 4).
+
+3.2
+
+Complete sharpness dichotomy and the IsGreatest restricted norm
+
+Theorem 3.4 (Sharpness dichotomy and restricted norm). (Lean 4: exists_attaining_
+fluctuation, specGap_sq_isGreatest.) Suppose n ≥ 2. Then there exists a nonzero fluctuation
+vector u ∈ v ⊥ (∥u∥2 > 0) attaining ∥Ku∥2 = specGap2 ∥u∥2 . Equivalently, specGap2 is the exact
+greatest element (IsGreatest) of the set of squared norm ratios
+RK :=
+
+n ∥Ku∥2
+
+∥u∥2
+
+o
+
+: u ∈ F n , ⟨v, u⟩ = 0, ∥u∥2 > 0 .
+
+Proof. The proof splits cleanly at specGap = 0.
+• Case 1 (specGap > 0): Let j ∗ attain specGap = νj ∗ . Since νj ∗ = specGap > 0, we cannot have
+µj ∗ = λ (which contributes 0), so µj ∗ =
+̸ λ and |µj ∗ | = specGap. By Corollary 2.6(2), ej ∗ ∈ v ⊥ ;
+2
+2
+2
+also ∥ej ∗ ∥ > 0 and ∥Kej ∗ ∥ = µj ∗ ∥ej ∗ ∥2 = specGap2 ∥ej ∗ ∥2 .
+• Case 2 (specGap = 0): No non-Perron maximizing index need exist via positivity of νj ∗ (e.g.,
+for rank-1 K = vv T , every νj = 0). Since n ≥ 2, choose two distinct states 0 ̸= 1 and define
+explicitly
+
+
+i = 0,
+
+v(1)
+u(i) := −v(0) i = 1,
+
+
+0
+i ≥ 2.
+Then ⟨v, u⟩ = v(0)v(1) − v(1)v(0) = 0 and ∥u∥2 = v(1)2 + v(0)2 > 0 (since v > 0). By
+Theorem 3.2, 0 ≤ ∥Ku∥2 ≤ 02 ∥u∥2 = 0, hence ∥Ku∥2 = 0 = specGap2 ∥u∥2 .
+Combining attainment with Theorem 3.2 establishes that specGap2 is the greatest element of RK .
+(When n = 1, RK = ∅ has no greatest element, confirming that n ≥ 2 is sharp.)
+
+8
+
+3.3
+
+Why norm ratios differ from Rayleigh quotients: concrete rational indefinite witness
+
+For a general (non-PSD) symmetric strictly positive kernel K, the fluctuation-sector operator norm specGap = maxu∈v⊥ \{0} ∥Ku∥/∥u∥ does not equal the maximum Rayleigh quotient
+maxu∈v⊥ \{0} ⟨u, Ku⟩/∥u∥2 , because the subdominant eigenvalue of largest modulus may be negative.
+Example 3.5 (Rational indefinite witness). (Lean 4: K_neg_spectral_data, rayleigh_
+strictly_lt_specGap_witness.) Over Qfield (n = 2), define
+Kneg :=
+
+1 3
+3 1
+
+!
+
+!
+
+> 0,
+
+v=
+
+1
+,
+1
+
+!
+
+e1 =
+
+1
+.
+−1
+
+Then Kneg v = 4v, Kneg e1 = −2e1 , ⟨v, e1 ⟩ = 0, and {v, e1 } forms a complete orthogonal eigenbasis
+over Qfield (formally inhabiting OrthogonalSpectralData 2 K_neg in ModulusCore.lean). Here
+λ = 4, specGap = | − 2| = 2, and specRatio = 1/2, whereas the Rayleigh quotient on the entire
+1D fluctuation sector v ⊥ = span(e1 ) is
+⟨e1 , Kneg e1 ⟩
+= −2 < 0 < 2 = specGap.
+∥e1 ∥2
+Furthermore, for the positive boundary vector b = (1, 5)T , we have c2 = 18, ∥ub ∥2 = 8, and
+ZN = 18 · 4N + 8(−2)N . At every odd N , ZN < c2 λN (e.g. Z1 = 56 < 72, Z3 = 1088 < 1152,
+Z5 = 18176 < 18432), proving that a nontrivial threshold N0 > 0 is genuinely necessary for
+indefinite symmetric positive kernels!
+
+4
+
+Constructive Thresholds, PSD Zero-Threshold Decay, and Unconditional Connected Covariance
+
+4.1
+
+Exact quadratic-form split and constructive algebraic threshold N0alg
+
+Let b = s1 > 0 be the dressed constant observable, and decompose b orthogonally along the
+Perron vector v > 0 without square roots:
+c2 :=
+
+⟨v, b⟩2
+> 0,
+∥v∥2
+
+ub := b −
+
+⟨v, b⟩
+v ∈ v⊥,
+∥v∥2
+
+c2 + ∥ub ∥2 = ∥b∥2 = Z0 .
+
+Since ⟨v, K N ub ⟩ = 0 by Corollary 2.6(3), expanding ZN = ⟨b, K N b⟩ cancels both cross terms
+identically without identifying which eigenbasis index carries λ:
+Theorem 4.1 (Exact partition split, two-sided enclosure, and constructive algebraic threshold). (Lean 4: quadForm_split, partition_two_sided_bound, bernoulli_pow_le, explicit_
+algebraic_threshold_works, gibbsCorr_decay_uniform_threshold.) For every N ≥ 0,
+ZN = c2 λN + ⟨ub , K N ub ⟩,
+
+c2 λN − specGapN ∥ub ∥2 ≤ ZN ≤ c2 λN + specGapN ∥ub ∥2 .
+
+(5)
+
+Moreover, by Bernoulli’s inequality rN (1 + N (1 − r)) ≤ 1 (valid for all r ∈ [0, 1] and N ∈ N), for
+every integer N satisfying the explicit, observable-independent algebraic threshold condition
+N · c2 (1 − specRatio) ≥ 2 ∥ub ∥2
+
+
+
+i.e., N ≥ N0alg :=
+
+l
+
+m
+2∥ub ∥2
+,
+c2 (1 − specRatio)
+
+(6)
+
+we have ZN ≥ 12 c2 λN > 0, and for every pair of observables A, B : S → F with sA ⊥ v (and
+arbitrary B),
+EN [A(X0 )B(XN )]
+
+2
+
+≤
+
+4 ∥sA∥2 ∥sB∥2
+specRatio2N
+c4
+9
+
+(∀N ≥ N0alg ).
+
+(7)
+
+Proof. Identity (5) follows by substituting b = αv + ub (α = ⟨v, b⟩/∥v∥2 ), noting ⟨v, K N ub ⟩ =
+⟨ub , K N v⟩ = 0, and applying (4) to |⟨ub , K N ub ⟩|. For Bernoulli’s inequality, N = 0 is trivial, and
+the step N → N + 1 follows from the nonnegative algebraic remainder
+1 + N (1 − r) − r 1 + (N + 1)(1 − r) = (1 − r)2 (N + 1) ≥ 0.
+
+
+
+
+Under (6), adding c2 > 0 yields 2∥ub ∥2 ≤ c2 1+N (1−specRatio) . Multiplying by specRatioN ≥ 0
+and applying Bernoulli’s inequality gives
+
+
+specRatioN · 2∥ub ∥2 ≤ c2 · specRatioN 1 + N (1 − specRatio) ≤ c2 ,
+
+
+hence specGapN ∥ub ∥2 ≤ 12 c2 λN , so (5) yields ZN ≥ 21 c2 λN > 0. Combining this denominator
+lower bound with Theorem 2.3 and (3) yields (7).
+Remark 4.2 (Elimination of Version 1’s existence-only threshold and “+1” ambiguity). Notice two improvements over Version 1: (i) N0alg in (6) is an explicit rational formula requiring zero logarithms (while over R one may also use the tighter logarithmic threshold N0log =
+⌈ln(2∥ub ∥2 /c2 )/ ln(1/specRatio)⌉+ when specRatio > 0); (ii) the constant in (7) is exact even
+for A = 0 (both sides vanish), removing Version 1’s awkward prose “+1” modification. For
+Example 3.5 (Kneg with b = (1, 5)T ), 2∥ub ∥2 /(c2 (1 − specRatio)) = 16/9, giving N0alg = 2, and
+indeed ZN ≥ 12 c2 λN for all N ≥ 2.
+
+4.2
+
+PSD zero-threshold (N0 = 0) sharpening and unconditional connected
+covariance
+
+When K is positive semidefinite (all µj ≥ 0), the fluctuation contribution to the partition function
+is nonnegative at every N ≥ 0, eliminating the threshold completely and sharpening the constant
+by a factor of 2:
+Theorem 4.3 (Zero-threshold PSD decay and unconditional connected covariance). (Lean 4:
+psd_partition_lower_all_N, psd_corr_decay_all_N, connectedCov_shift_invariance,
+connectedCov_diag_psd_all_N.) Assume K is positive semidefinite (µj ≥ 0 for all j ∈ Fin n).
+Then:
+1. (Zero-threshold partition lower bound) For every N ≥ 0, ZN ≥ c2 λN > 0.
+2. (Factor-2 sharper fluctuation decay, N0 = 0) For every A, B with sA ⊥ v and every N ≥ 0,
+EN [A(X0 )B(XN )]
+
+2
+
+≤
+
+∥sA∥2 ∥sB∥2
+specRatio2N .
+c4
+
+3. (Unconditional connected-covariance decay for arbitrary observables) For any observable A :
+S → F (with no orthogonality assumption to v), define its boundary-centered shift Ã := A−µA 1,
+where µA := ⟨v, sA⟩/⟨v, b⟩. Then sÃ ⊥ v, CovN (A, A) = CovN (Ã, Ã), and for every N ≥ 0,
+CovN (A, A) ≤
+
+∥sÃ∥2 Z0
+specRatioN .
+c4
+
+(8)
+
+2
+2
+Proof. For (1), the spectral expansion gives ⟨ub , K N ub ⟩ = j µN
+j ⟨ej , ub ⟩ /∥ej ∥ ≥ 0 since µj ≥ 0,
+so (5) yields ZN ≥ c2 λN for all N ≥ 0. Part (2) follows immediately from (3) and ZN ≥ c2 λN .
+For (3), direct calculation verifies ⟨v, sÃ⟩ = ⟨v, sA⟩ − µA ⟨v, b⟩ = 0 and shift invariance
+CovN (A, A) = CovN (Ã, Ã) (connectedCov_shift_invariance). Writing a := sÃ ∈ v ⊥ , we have
+⟨a, K N b⟩ = ⟨a, K N ub ⟩ (since ⟨a, K N v⟩ = λN ⟨a, v⟩ = 0) and ⟨b, K N a⟩ = ⟨a, K N b⟩. By (4), Part (2)
+applied to (a, ub ), specRatio2N ≤ specRatioN , and the Pythagorean identity c2 + ∥ub ∥2 = ∥b∥2 =
+Z0 ,
+
+P
+
+|⟨a, K N a⟩|
+CovN (Ã, Ã) ≤
++
+ZN
+≤
+
+⟨a, K N ub ⟩
+ZN
+
+!2
+
+≤
+
+∥a∥2
+∥a∥2 ∥ub ∥2
+N
+specRatio
++
+specRatio2N
+c2
+c4
+
+∥a∥2 (c2 + ∥ub ∥2 )
+∥sÃ∥2 Z0
+N
+specRatio
+=
+specRatioN .
+c4
+c4
+10
+
+5
+
+Coupled ZL2 Slice: Positive Definiteness, Parity Symmetry, and
+Two-Sided Spectral Enclosures
+
+5.1
+
+Walsh–Hadamard diagonalization and strict positive definiteness for all
+L≥0
+
+Define the Walsh–Hadamard characters χS : Fin(2L ) → F recursively by χ0 ≡ 1 at L = 0 and
+χS (x) = (−1)(S mod 2)(x mod 2) χ⌊S/2⌋ (⌊x/2⌋) for L + 1, and let |S| := popcountL (S) ∈ {0, . . . , L}
+denote the Hamming weight of S.
+Theorem 5.1 (Walsh–Hadamard diagonalization and strict positive definiteness of KL,p,q,s ).
+(Lean 4: walsh_eigen_z2Ker, walsh_quadForm_diag, walsh_parseval, z2Ker_posdef_all_L,
+coupled_K_posdef_all_L, coupled_K_evals_pos.) For every spatial extent L ≥ 0 and all
+p, q ∈ F :
+1. (Exact eigen-equation) For every S ∈ Fin(2L ), JL,p,q χS = (p + q)L−|S| (p − q)|S| χS .
+L
+2. (Parseval and quadratic diagonalization) For every u ∈ F 2 ,
+2L ∥u∥2 =
+
+X
+
+⟨χS , u⟩2 ,
+
+2L ⟨u, JL,p,q u⟩ =
+
+S
+
+(p + q)L−|S| (p − q)|S| ⟨χS , u⟩2 .
+
+X
+S
+
+3. (Strict positive definiteness for all p > q > 0 and all s > 0) Whenever p > q > 0,
+⟨u, JL,p,q u⟩ ≥ (p − q)L ∥u∥2
+
+L
+
+(∀u ∈ F 2 ),
+
+and by congruence ⟨u, KL,p,q,s u⟩ = ⟨su, JL,p,q (su)⟩, the coupled transfer operator KL,p,q,s =
+Ds JL,p,q Ds is strictly positive definite for every L ≥ 0, every p > q > 0 (β > 0), and every
+strictly positive spatial dressing s > 0 (periodic or open, any γ ∈ R). In particular, every
+eigenvalue µj of KL,p,q,s is strictly positive.
+Proof. Parts (1) and (2) follow by Kronecker induction on L, splitting sums over Fin(2k+1 ) into
+even (2i) and odd (2i + 1) pairs (finSum_pow2_succ) and setting u± (i) := u(2i) ± u(2i + 1), so
+that 2⟨u, Jk+1 u⟩ = (p + q)⟨u+ , Jk u+ ⟩ + (p − q)⟨u− , Jk u− ⟩. Setting (p, q) = (1, 0) yields JL,1,0 = I
+and Parseval. When p > q > 0, p + q > p − q > 0 implies (p + q)L−|S| (p − q)|S| ≥ (p − q)L for all
+S, giving ⟨u, JL,p,q u⟩ ≥ (p − q)L ∥u∥2 . For u ̸= 0 and s > 0, su ̸= 0, so ⟨u, Ku⟩ = ⟨su, J(su)⟩ ≥
+(p − q)L ∥su∥2 > 0. Evaluating at any eigenvector ej gives µj ∥ej ∥2 > 0, hence µj > 0.
+Corollary 5.2 (Zero-threshold coupled decay and decoupled uniform rate). (Lean 4: coupled_
+zero_threshold_decay, decoupled_fluct_bound_uniform.) For every coupled ZL
+2 slice with
+p > q > 0 (β > 0) and arbitrary s > 0:
+1. Both the factor-2 sharper fluctuation decay bound (with N0 = 0) and the unconditional connectedcovariance bound (8) hold for every N ≥ 0.
+2. In the decoupled limit s ≡ 1 (γ = 0) with L ≥ 1, every y ⊥ 1 satisfies ⟨y, JL,p,q y⟩ ≤
+(p + q)L−1 (p − q)∥y∥2 , proving the volume-uniform rate specRatio(JL,p,q ) ≤ p−q
+p+q = tanh β
+for all L ≥ 1.
+
+5.2
+
+Z2 spin-flip parity symmetry and the Parity–Dirichlet lower bound
+
+Theorem 5.3 (Vacuum evenness, automatic odd orthogonality, and Parity–Dirichlet lower bound).
+(Lean 4: perron_even_under_flip, odd_observable_perp_perron, parity_dirichlet_lower_
+bound.) Let p > 0, q > 0, and let s > 0 be spin-flip invariant: s(flip(x)) = s(x) for all
+x ∈ Fin(2L ) (which holds for both periodic and open Ising weights wγ ). Let (v, λ) be a Perron pair
+of K = Ds JL,p,q Ds . Then:
+1. (Strict vacuum evenness) v(flip(x)) = v(x) for every x ∈ Fin(2L ).
+2. (Computable fluctuation observables) For every odd observable A (A(flip(x)) = −A(x), e.g.
+P
+any single spin σk or total magnetization i σi ), sA ⊥ v holds automatically without knowing
+v.
+11
+
+3. (Parity–Dirichlet variational lower bound) For any odd sign function η : Fin(2L ) → F with
+η(x)2 = 1 and η(flip(x)) = −η(x), the trial vector uη (x) := η(x)v(x) satisfies uη ⊥ v, ∥uη ∥2 =
+∥v∥2 , and
+
+P
+x,y K(x, y) v(x) v(y) 1 − η(x)η(y)
+specRatio(K) ≥ 1 −
+.
+(9)
+λ ∥v∥2
+Proof. Since JL,p,q (flip(x), flip(y)) = JL,p,q (x, y) (z2Ker_flip_invar) and s(flip(x)) = s(x), reindexing the finite sum along the involution flip shows that vflip (x) := v(flip(x)) is also a strictly
+positive eigenvector at λ. By Theorem 2.5(2), vflip = αv with α > 0. Applying flip twice gives
+α2 = 1, forcing α = 1, so vflip = v. For (2), reindexing ⟨v, sA⟩ by flip negates the sum, so
+2⟨v, sA⟩ = 0. For (3), applying (2) with weight v gives uη ⊥ v, η 2 = 1 gives ∥uη ∥2 = ∥v∥2 , and
+subtracting ⟨uη , Kuη ⟩ from λ∥v∥2 = ⟨v, Kv⟩ yields the exact Dirichlet form; combining with (4)
+yields (9).
+
+5.3
+
+General-L strong-coupling lower bound and Harmonic-Mean Ostrowski
+upper bound
+
+We now prove two complementary, fully algebraic, machine-checked bounds on specRatio(KL,p,q,s )
+that bracket the true spectral ratio from both sides at every finite L.
+Theorem 5.4 (General-L strong-coupling collapse lower bound). (Lean 4: frobenius_perron_
+upper_bound, strong_coupling_ratio_lower_bound.) Let L ≥ 2, p > q > 0, and let s > 0 be
+spin-flip invariant with ferromagnetic ground-state weight w0 := s(0)2 = s(2L − 1)2 such that every
+excited state y ∈
+/ {0, 2L − 1} satisfies s(y)2 ≤ εw0 (ε ≥ 0; for periodic rings ε = e−4γ , for open
+−2γ
+chains ε = e
+when γ ≥ 0). Then for any OrthogonalSpectralData of K = Ds JL,p,q Ds :
+specGap ≥ w0 (pL − q L ),
+
+λ ≤ w0 pL + q L + (2L − 2)εpL ,
+
+
+and consequently
+specRatio(K) ≥
+
+tanh(βL)
+pL − q L
+=
+.
+L
+L
+L
+L
+L
+p + q + (2 − 2)εp
+1 + (2 −2)ε
+−2βL
+
+(10)
+
+1+e
+
+Proof. For the lower bound on specGap, take the explicit odd ground-state trial vector u := δ0 −
+δ2L −1 . By Theorem 5.3(1), ⟨v, u⟩ = v(0)−v(2L −1) = 0; also ∥u∥2 = 2 and ⟨u, Ku⟩ = 2w0 (pL −q L ),
+so (4) yields specGap ≥ w0 (pL − q L ).
+For the upper bound on λ, choosing x∗ maximizing v(x)/s(x) gives the similarity-transformed
+P
+Frobenius row-sum bound λ ≤ maxx y JL,p,q (x, y)s(y)2 (frobenius_perron_upper_bound). For
+L , pL ]
+any x, let a := JL,p,q (x, 0) and b := JL,p,q (x, 2L − 1). By Kronecker induction, a ∈ [q
+
+and ab = (pq)L , so the nonnegative product (pL − a)(a − q L ) = (pL + q L ) − (a + b) a ≥ 0
+implies a + b ≤ pL + q L (z2Ker_ground_pair_le). Each of the remaining 2L − 2 terms satisfies
+JL,p,q (x, y)s(y)2 ≤ pL εw0 , proving λ ≤ w0 (pL + q L + (2L − 2)εpL ). Dividing yields (10).
+Whereas Theorem 5.4 explains why strong spatial coupling locks specRatio against the ceiling
+tanh(βL) (matching the strong-coupling saturation of [1]), our next theorem gives a sharp upper
+bound at weak or scaled spatial coupling that strictly outperforms Birkhoff’s coupling-blind bound
+tanh(βL):
+Theorem 5.5 (Harmonic-Mean Ostrowski Congruence Upper Bound). (Lean 4: harmonic_
+ostrowski_upper_bound, coupled_harmonic_ostrowski_bound.) Let J be any symmetric kernel
+on Fin n with ⟨1, J1⟩ = λJ n (λJ > 0) and ⟨y, Jy⟩ ≤ µ2,J ∥y∥2 (µ2,J ≥ 0) for all y ⊥ 1. Let
+s > 0 with w(x) := s(x)2 ≤ wmax for all x, and define the harmonic mean of the weights
+P
+−1
+H(w) := n/ n−1
+x=0 w(x) . If K = Ds JDs is positive semidefinite with OrthogonalSpectralData,
+then:
+wmax µ2,J
+specGap(K) ≤ wmax µ2,J ,
+λ(K) ≥ H(w) λJ ,
+specRatio(K) ≤
+.
+H(w) λJ
+12
+
+In particular, for every coupled ZL
+2 slice with L ≥ 1, p > q > 0 (β > 0), and s > 0,
+specRatio(KL,p,q,s ) ≤
+
+wmax p − q
+wmax
+=
+tanh β.
+H(w) p + q
+H(w)
+
+(11)
+
+̸ λ) with eigenvector ej ⊥ v, define the
+Proof. To bound any non-Perron eigenvalue µj ≥ 0 (µj =
+explicit linear combination
+x := αv − βej ,
+
+α := ⟨sej , 1⟩,
+
+β := ⟨sv, 1⟩ > 0.
+
+Because s > 0 and v > 0, β > 0 strictly, so orthogonality v ⊥ ej gives ∥x∥2 = α2 ∥v∥2 +β 2 ∥ej ∥2 > 0
+unconditionally. Moreover, y := sx satisfies ⟨1, y⟩ = αβ − βα = 0, i.e. y ⊥ 1. Since µj ≤ λ,
+µj ∥x∥2 ≤ α2 λ∥v∥2 + β 2 µj ∥ej ∥2 = ⟨x, Kx⟩ = ⟨y, Jy⟩ ≤ µ2,J ∥y∥2 ≤ wmax µ2,J ∥x∥2 ,
+so dividing by ∥x∥2 > 0 gives µj ≤ wmax µ2,J and hence specGap(K) ≤ wmax µ2,J .
+For the lower bound on λ(K), take the explicit test vector z(x) := s(x)−1 . Then ∥z∥2 =
+P
+−1 = n/H(w), while ⟨z, Kz⟩ = ⟨1, J1⟩ = λ n. Since every eigenvalue satisfies µ ≤ λ(K),
+j
+J
+x w(x)
+the spectral expansion gives λJ n = ⟨z, Kz⟩ ≤ λ(K)∥z∥2 = λ(K)n/H(w), proving λ(K) ≥ H(w)λJ .
+Dividing yields the ratio bound, and instantiating J = JL,p,q via Theorem 5.1 and Corollary 5.2(2)
+gives (11).
+Remark 5.6 (Strict improvement over naive Ostrowski and over Birkhoff contraction). Since
+wmin ≤ H(w) ≤ wmax , the harmonic-mean factor wmax /H(w) is strictly sharper than the naive
+condition-number P
+ratio wmax /wmin for every non-constant weight w. For the open-chain Ising
+
+weight wγ (σ) = eγ
+
+L−1
+σi σi+1
+i=1
+
+, exact summation gives 21L
+
+wmax
+= e|γ|(L−1) (cosh γ)L−1 =
+H(w)
+
+e2|γ| + 1
+2
+
+−1 = (cosh γ)L−1 , so
+σ wγ (σ)
+
+P
+
+!L−1
+
+< e2|γ|(L−1) =
+
+wmax
+wmin
+
+(∀γ ̸= 0, L ≥ 2).
+
+In particular, along any scaled weak-coupling regime |γ| = γ0 /L with 2γ0 < ln(coth β), Theorem 5.5
+yields a volume-uniform sub-unit spectral modulus strictly below 1 for all L ≥ 1, whereas Birkhoff’s
+coupling-blind contraction tanh(βL) [1] still degenerates exponentially to 1! At fixed γ > 0,
+however, wmax /H(w) grows exponentially in L and eventually exceeds 1; thus Theorem 5.5 does
+not yield a fixed-γ volume-uniform gap.
+
+6
+
+Exact L = 2 Spectral Structure, All-Rational Witness, and
+Quantitative Benchmarks
+
+6.1
+
+Exact L = 2 spectral resolution and machine-checked all-rational witness
+
+For L = 2 with spin-flip-invariant weights w(++) = w(−−) = w+ > 0 and w(+−) = w(−+) =
+w− > 0 (where w+ /w− = e4γ for the periodic ring and e2γ for the open chain), K2,p,q,s blockdiagonalizes orthogonally into two 1D odd modes eodd,1 = (1, 0, 0, −1)T and eodd,2 = (0, 1, −1, 0)T
+with eigenvalues µodd,1 = w+ (p2 − q 2 ) and µodd,2 = w− (p2 − q 2 ), and a 2 × 2 even block
+!
+√
+w+ (p2 + q 2 ) 2 w+ w− pq
+Meven =
+,
+√
+2 w+ w− pq w− (p2 + q 2 )
+whose trace is (w+ + w− )(p2 + q 2 ) and determinant is w+ w− (p2 − q 2 )2 . Evaluating its characteristic polynomial Peven (µ) at µ = µodd,1 gives the exact symbolic factorization (verified in
+suite_3_symbolic_identities):
+Peven w+ (p2 − q 2 ) = −2 q 2 w+ (p − q)(p + q)(w+ + w− ) < 0
+
+
+(∀p > q > 0, w+ , w− > 0).
+
+Hence the even eigenvalues λ− < λ+ strictly bracket µodd,1 : 0 < λ− < µodd,1 < λ+ . For
+ferromagnetic coupling (w+ ≥ w− ), µodd,2 ≤ µodd,1 , so specGap = w+ (p2 − q 2 ) is always attained
+by the odd ground-state doublet eodd,1 .
+13
+
+Example 6.1 (Machine-checked all-rational L = 2 coupled Z22 witness). (Lean 4: L2_rational_
+witness_spectral, L2_rational_witness_values.) Choose p = 7, q = 4, s+ = 4 (w+ = 16),
+and s− = 1 (w− = 1). The even discriminant ((16−1)(65))2 +16(16)(1)(49)(16) = 9752 +200704 =
+1151329 = 10732 is an exact integer square, yielding four exact integer eigenvalues and four
+orthogonal integer eigenvectors over Qfield :
+(λ, µodd,1 , µodd,2 , λ− ) = (1089, 528, 33, 16),
+with e0 = (32, 7, 7, 32)T (∥e0 ∥2 = 2146), e1 = (1, 0, 0, −1)T , e2 = (0, 1, −1, 0)T , and e3 =
+(7, −32, −32, 7)T . This constructs a complete axiom-free inhabitant of OrthogonalSpectralData
+4 K_L2_wit in Lean 4.36.0, with exact rational invariants:
+specGap = 528,
+
+specRatio =
+
+16
+≈ 0.48484848,
+33
+
+c2 =
+
+36450
+,
+1073
+
+∥ub ∥2 =
+
+32
+,
+1073
+
+Z0 = 34.
+
+Here the algebraic threshold parameter is 2∥ub ∥2 /(c2 (1 − specRatio)) = 352/103275 < 1 (so
+N0alg = 1), while Theorem 5.1 and Corollary 5.2 give N0 = 0 and factor-2 sharper bounds.
+Moreover, for the odd sign function η = (1, 1, −1, −1)T , Theorem 5.3(3) gives the exact Parity–
+Dirichlet lower bound 16433/35409 ≈ 0.46409105 ≤ 16/33. Table 2 corroborates both the PSD
+zero-threshold decay bound (for odd spin observable Aodd = σ1 ) and the unconditional connectedcovariance bound (for non-orthogonal even indicator Aeven = 1{++} ) against exhaustive 4N +1
+brute-force path sums at N = 0, 1, 2, 3.
+Table 2: Exact zero-float verification on the L = 2 rational witness (p = 7, q = 4, s+ = 4, s− = 1):
+exhaustive 4N +1 brute-force path sums vs. Theorem 4.3 (N0 = 0 PSD decay for Aodd = σ1 and
+unconditional connected-covariance decay for non-orthogonal Aeven = 1{++} ).
+N
+
+Exact ZN
+
+0
+34
+1
+36 994
+2
+40 285 954
+3 43 871 395 714
+
+6.2
+
+|EN [σ1 (0)σ1 (N )]| PSD Bound ∥sA∥2 c−2 ρN
+1.00000000
+0.45850678
+0.22149819
+0.10736851
+
+1.00087791
+0.48527414
+0.23528443
+0.11407730
+
+|CovN (1++ , 1++ )| Connected Bound ∥sÃ∥2 Z0 c−4 ρN
+0.24913495
+0.11438438
+0.05536403
+0.02684176
+
+0.24958475
+0.12101079
+0.05867190
+0.02844698
+
+Sturm-isolated coupled benchmarks and 2D Ising phase-boundary diagnosis
+
+Version 1 reported two numerical probe sequences—(β, γ) = (0.8, 1.2) collapsing rapidly to 1
+(0.6640, 0.9205, 0.9829, 0.9964) and (β, γ) = (0.3, 0.4) rising gently (0.2913, 0.4665, 0.5518, 0.5938)—without
+defining boundary conditions or explaining the contrast. Using our AST-audited zero-float Sturm
+interval isolator (suite_4_exact_coupled_tables), Table 3 reproduces Version 1’s exact digits
+under periodic-ring boundary conditions, contrasts them against open-chain boundary conditions,
+and verifies our strong-coupling lower bound (10).
+The contrast between the two probes is explained by the classical anisotropic 2D Ising Kramers–
+Wannier phase boundary sinh(2β) sinh(2γ) = 1 [12, 11, 14] (cited strictly as physical interpretation,
+not formalized in Lean):
+• At (β, γ) = (4/5, 6/5), exact rational Taylor enclosures give sinh(2β) sinh(2γ) = 12.985399 > 1:
+the system lies deep in the ferromagnetic ordered phase, where spontaneous Z2 symmetry
+breaking forces an exponentially small tunnel splitting between the symmetric and antisymmetric
+vacua, so specRatio(L) → 1 exponentially in L for both periodic and open boundary conditions.
+• At (β, γ) = (3/10, 2/5), sinh(2β) sinh(2γ) = 0.565416 < 1: the system lies in the paramagnetic
+disordered phase, where the classical Kaufman–Onsager inverse correlation length remains
+strictly positive, so specRatio(L) does not collapse to 1—instead it converges monotonically to
+the strictly sub-unit asymptotic ceiling tanh(β)e2γ = 0.648328 < 1 (Figure 1a).
+Table 4 and Figure 2 quantify both sides of our two-sided algebraic enclosures from
+suite_5_weak_and_scaled_coupling_ostrowski: at weak open-chain coupling (p = 4/3, q =
+14
+
+Table 3: Sturm-isolated exact zero-float spectral ratios for Version 1’s two benchmark parameter
+pairs across L ∈ {1, 2, 3, 4} (periodic ring vs. open chain), together with Theorem 5.4’s algebraic
+lower bound (LB) and the Kramers–Wannier phase diagnostic.
+Regime & BC
+
+L
+
+Ordered (β = 45 , γ = 65 ), Periodic
+Ordered (β = 45 , γ = 65 ), Periodic
+Ordered (β = 45 , γ = 65 ), Periodic
+Ordered (β = 54 , γ = 65 ), Periodic
+Ordered (β = 45 , γ = 65 ), Open
+Ordered (β = 54 , γ = 65 ), Open
+Ordered (β = 45 , γ = 65 ), Open
+
+1
+2.674870
+1.776212
+2 56.894579
+52.372609
+3 407.336934 400.370715
+4 2990.615572 2979.717505
+
+0.664037
+0.920520
+0.982898
+0.996356
+
+—
+0.907319
+0.937748
+0.893865
+
+sinh(2β) sinh(2γ)
+= 12.985399 > 1
+(ordered phase;
+specRatio → 1)
+
+2
+3
+4
+
+17.367887
+124.005558
+908.683073
+
+15.774327
+121.156058
+903.582621
+
+0.908247
+0.977021
+0.994387
+
+0.784846
+0.638806
+0.439465
+
+(same ordered
+phase, open chain)
+
+3
+Disordered (β = 10
+, γ = 52 ), Periodic
+3
+Disordered (β = 10 , γ = 52 ), Periodic
+3
+Disordered (β = 10
+, γ = 52 ), Periodic
+3
+Disordered (β = 10 , γ = 52 ), Periodic
+
+1
+2
+3
+4
+
+2.090677
+6.075050
+13.029691
+28.993396
+
+0.609041
+2.833797
+7.189841
+17.215460
+
+0.291313
+0.466465
+0.551804
+0.593772
+
+—
+0.409860
+0.351205
+0.232121
+
+sinh(2β) sinh(2γ)
+= 0.565416 < 1
+(disordered; limit
+tanh β e2γ = 0.648328)
+
+3
+Disordered (β = 10
+, γ = 52 ), Open
+3
+Disordered (β = 10
+, γ = 52 ), Open
+3
+Disordered (β = 10
+, γ = 52 ), Open
+
+2
+3
+4
+
+4.787650
+10.988835
+25.235087
+
+1.899551
+5.065356
+12.693482
+
+0.396761
+0.460955
+0.503009
+
+0.317660
+0.216173
+0.123187
+
+(same disordered
+phase, open chain)
+
+λ
+
+specGap
+
+0.9
+0.8
+0.7
+0.6
+0.5
+
+Ordered (β = 0.8, γ = 1.2, periodic)
+Ordered (β = 0.8, γ = 1.2, open)
+Disordered (β = 0.3, γ = 0.4, periodic)
+Disordered (β = 0.3, γ = 0.4, open)
+tanh(0.3) e0.8 ≈ 0.6483
+
+0.4
+0.3
+1
+
+2
+
+3
+
+4
+
+Spatial extent L
+
+5
+
+Onsager Diagnostic
+
+(b) Harmonic-Mean Ostrowski vs. Birkhoff
+
+1.0
+
+1.0
+
+Spectral ratio / upper bound
+
+Relative modulus specRatio(L) = specGap/λ
+
+(a) Ordered Collapse vs. Disordered Plateau
+
+Exact specRatio Thm. 5.4 LB
+
+Birkhoff bound tanh(βL)
+Naive Ostrowski (wmax /wmin )tanh β
+Harmonic Ostrowski (wmax /H(w))tanh β
+Exact specRatio(L)
+
+0.9
+0.8
+0.7
+0.6
+0.5
+0.4
+0.3
+
+6
+
+2
+
+3
+
+4
+
+5
+
+6
+
+Spatial extent L (open chain, p = 4/3, q = 3/4, eγ/2 = 26/25)
+
+Figure 1: (a) Ordered-phase exponential collapse vs. disordered-phase sub-unit plateau for
+Version 1’s two parameter pairs (periodic and open boundary conditions). (b) Exact rational
+weak-coupling comparison (p = 4/3, q = 3/4, eγ/2 = 26/25, open chain): Theorem 5.5’s HarmonicMean Ostrowski bound strictly outperforms both the naive Ostrowski bound (wmax /wmin ) tanh β
+and Birkhoff’s coupling-blind bound tanh(βL) across all tested extents.
+
+15
+
+3/4, tanh β = 7/25, eγ/2 = 26/25), Theorem 5.5’s Harmonic-Mean Ostrowski bound tracks the
+true specRatio tightly (0.357571 vs. 0.316891 at L = 4) while Birkhoff’s bound has already
+degraded to 0.817995; conversely, at strong periodic coupling (L = 3, p = 9/4, q = 4/9), Theorem 5.4’s lower bound traps the exact specRatio against tanh(3β) = 0.984703 to five digits
+(0.984688 ≤ 0.984690 ≤ 0.984703 at eγ/2 = 5).
+Table 4: Exact zero-float rational enclosures from suite_5: (Left) Weak-coupling open chain
+(p = 4/3, q = 3/4, eγ/2 = 26/25) comparing Theorem 5.5 against naive Ostrowski and Birkhoff
+tanh(βL). (Right) Strong-coupling periodic ring (L = 3, p = 9/4, q = 4/9) showing Theorem 5.4
+trapping specRatio against tanh(3β) = 0.984703.
+26
+Weak Coupling (Open, p = 43 , q = 34 , eγ/2 = 25
+)
+L Exact specRatio Harm. Ostrowski Naive Ostrowski Birkhoff
+
+0.301761
+0.311690
+0.316891
+
+0.303780
+0.329580
+0.357571
+
+0.327560
+0.383199
+0.448289
+
+0.519288
+0.697824
+0.817995
+
+0.8
+0.7
+Saturation ceiling tanh(3β) ≈ 0.9837
+Exact specRatio(L = 3, β = 0.8, γ)
+Theorem 38 algebraic lower bound
+
+0.6
+0.5
+
+1.0
+
+1.5
+
+2.0
+
+2.5
+
+3.0
+
+Spatial coupling γ (L = 3, periodic ring, β = 0.8)
+
+0.962321
+0.983810
+0.984688
+
+0.984359
+0.984690
+0.984690
+
+0.984703
+0.984703
+0.984703
+
+(b) Zero-Threshold & Connected-Covariance Decay
+
+0.9
+
+Spectral ratio
+
+2
+3
+5
+
+(a) Exact Algebraic Strong-Coupling Enclosure
+
+1.0
+
+Correlation / upper bound (log scale)
+
+2
+3
+4
+
+Strong Coupling (L = 3 Periodic, p = 94 , q = 49 )
+eγ/2 Thm. 5.4 LB Exact specRatio
+tanh(3β)
+
+3.5
+
+100
+
+10−1
+
+10−2
+
+General bound 2‖sA‖2c−2ρN
+PSD zero-threshold bound ‖sA‖2c−2ρN
+Exact |N[σ1(0)σ1(N)]|
+Connected bound ‖sA‖̃ 2Z0c−4ρN
+Exact |CovN(1+ + , 1+ + )|
+
+10−3
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+Time separation N (L = 2 rational witness, ρ = 16/33)
+
+8
+
+Figure 2: (a) Exact algebraic strong-coupling enclosure (Theorem 5.4) trapping specRatio(L =
+3, β = 0.8, γ) against tanh(3β) ≈ 0.9837. (b) Log-scale decay on the all-rational L = 2 witness
+(specRatio = 16/33) comparing exact correlations and connected covariances against the general,
+PSD zero-threshold (N0 = 0), and unconditional connected-covariance bounds of Theorems 4.1–4.3.
+
+7
+
+Formal Verification Inventory and Reproducibility
+
+All Lean 4.36.0 proofs, AST zero-float audits, exact SymPy/Fraction verification suites, tests, and
+figure generators are archived under the MIT license at https://github.com/lluiseriksson/f
+luctuation-operator-modulus-v2 (release tag v1.0.0) with continuous integration verifying
+both the Lean build and the Python suite on every push and release tag.
+Reproduction commands.
+lake build
+lake env lean -DwarningAsError=true lean/AuditAxioms.lean
+python src/ast_zero_float_audit.py
+python src/exact_verify.py
+pytest -W error -v
+Table 5 summarizes the 52 audited headline declarations checked by lean/AuditAxioms.lean;
+every declaration compiles with -DwarningAsError=true, 0 sorryAx, 0 Lean.ofReduceBool /
+16
+
+Lean.trustCompiler (native_decide), and depends strictly on the standard Lean 4 core axioms
+[propext, Classical.choice, Quot.sound] (with z2Ker_pos and z2Ker_symm depending only
+on [propext, Quot.sound]).
+Table 5: Complete inventory of the 52 audited headline declarations in standalone zeroMathlib Lean 4.36.0 (-DwarningAsError=true, 0 sorry, axioms strictly within [propext,
+Classical.choice, Quot.sound]).
+Module (Count)
+
+Headline Declarations
+
+Mathematical Content
+
+ModulusCore.lean
+(32 declarations)
+
+QField.instOrdFieldQField, cauchy_schwarz_sq,
+matVec_symm, matPowAct_symm,
+dressing_bridge_all_N, partition_eq_quadForm
+
+Constructive rational OrdField,
+Cauchy–Schwarz, iterated self-adjointness,
+exact (N + 1)-slice dressing bridge and
+partition identity for all N ≥ 0.
+
+perron_abs_eigval_le,
+perron_strict_and_simple,
+perron_non_top_strict_lt,
+top_eigenmode_perp_zero,
+non_top_eigenmode_perp_perron,
+perp_invariant_eigen, perp_invariant_pow
+
+Self-contained algebraic Perron simplicity
+(arbitrary eigenvectors), −λ exclusion,
+strict separation |µ| < λ, top-mode
+erasure, and unnormalized v ⊥ invariance.
+
+specGap_nonneg, specGap_lt_perron,
+specRatio_lt_one, normSq_iter_le_specGap,
+normSq_act_le_specGap, bilin_iter_bound_sq,
+quadForm_fluct_abs_le,
+exists_attaining_fluctuation,
+specGap_sq_isGreatest
+
+Exact fluctuation-sector operator
+modulus specGap < λ, power-law
+contraction, Cauchy–Schwarz bilinear
+decay, complete n ≥ 2 sharpness
+dichotomy, and IsGreatest restricted
+norm.
+
+quadForm_split, partition_two_sided_bound,
+bernoulli_pow_le,
+explicit_algebraic_threshold_works,
+gibbsCorr_decay_uniform_threshold,
+psd_partition_lower_all_N,
+psd_corr_decay_all_N,
+connectedCov_shift_invariance,
+connectedCov_diag_psd_all_N,
+rayleigh_strictly_lt_specGap_witness
+
+Exact symmetric partition split, Bernoulli
+algebraic threshold N0alg , zero-threshold
+PSD sharpening (N0 = 0), unconditional
+connected-covariance decay for arbitrary
+observables, and indefinite Kneg witness.
+
+CoupledZ2Slice.lean z2Ker_pos, z2Ker_symm, z2Ker_flip_invar,
+(20 declarations)
+walsh_eigen_z2Ker, walsh_quadForm_diag,
+walsh_parseval, z2Ker_posdef_all_L,
+coupled_K_posdef_all_L, coupled_K_evals_pos,
+coupled_zero_threshold_decay,
+decoupled_fluct_bound_uniform
+perron_even_under_flip,
+odd_observable_perp_perron,
+parity_dirichlet_lower_bound,
+frobenius_perron_upper_bound,
+strong_coupling_ratio_lower_bound,
+harmonic_ostrowski_upper_bound,
+coupled_harmonic_ostrowski_bound,
+L2_rational_witness_spectral,
+L2_rational_witness_values
+
+8
+
+Kronecker ZL
+2 temporal kernel,
+Walsh–Hadamard diagonalization &
+Parseval, strict positive definiteness of
+JL,p,q and KL,p,q,s for all L ≥ 0,
+zero-threshold coupled decay, and
+uniform decoupled bound tanh β.
+Z2 vacuum evenness, automatic odd
+orthogonality, Parity–Dirichlet and
+strong-coupling lower bounds,
+Harmonic-Mean Ostrowski upper bound,
+and complete L = 2 rational witness over
+QField.
+
+Scope Limitations and Honest Boundaries
+
+To preserve complete epistemic clarity, we record four explicit limitations:
+1. No fixed-γ volume-uniform interacting spectral gap: Although Theorem 5.5 yields a
+volume-uniform sub-unit modulus along scaled couplings |γ| = γ0 /L with 2γ0 < ln(coth β),
+at fixed γ > 0 the factor wmax /H(w) grows exponentially in L. In the ordered phase
+(sinh(2β) sinh(2γ) > 1), specRatio(L) → 1 genuinely reflects spontaneous symmetry breaking;
+in the disordered phase (sinh(2β) sinh(2γ) < 1), proving a volume-uniform sub-unit bound at
+fixed γ > 0 requires Onsager–Kaufman fermion diagonalization or Dobrushin/cluster-expansion
+techniques beyond the elementary algebraic bounds proved here.
+2. Spectral decomposition interface over ordered fields: Over an arbitrary OrdField F, real
+symmetric diagonalization does not hold without real-closedness. Our Lean 4 modules therefore
+17
+
+isolate the spectral decomposition cleanly inside OrthogonalSpectralData, constructively
+inhabit it over Qfield for two concrete witnesses (K_neg and K_L2_wit), and rely on the classical
+real spectral theorem [9, 13] only when instantiating general real kernels.
+3. No infinite-volume clustering statement: Theorems 4.1, 4.3, and Corollary 5.2 prove
+exact fixed-L exponential decay with rate specRatio(L). Because specRatio(L) depends on L,
+this does not constitute infinite-volume clustering.
+4. No claim on higher-dimensional gauge theory or Clay Yang–Mills: Everything in this
+manuscript concerns finite-state symmetric positive kernels and 1+1D coupled ZL
+2 Ising/axialgauge slices. Nothing here is a claim about 2 + 1D or 3 + 1D plaquette gauge theory, SU(N ),
+the continuum limit, or the Yang–Mills mass gap [10].
+
+References
+[1] Lluis Eriksson. Blind to the coupling: Algebraic birkhoff contraction, cross-ratio gauge
+classification, strong-coupling saturation, and multi-step projective obstructions for coupled
+Z2 transfer kernels. AIRR.SCIENCE Record ARR-2026-6M8PMVHTMH8YZ9ND, https://airr
+.science/papers/ARR-2026-6M8PMVHTMH8YZ9ND/, 2026.
+[2] Lluis Eriksson. The collapse: Machine-checked bond and site reflection positivity, coupling
+sharpness, and osterwalder–schrader reconstruction for the coupled Zl2 slice. AIRR.SCIENCE
+Record ARR-2026-223XBWQ8PQ8Z2RDS, https://airr.science/papers/ARR-2026-223XB
+WQ8PQ8Z2RDS/, 2026.
+[3] Lluis Eriksson. Fluctuation operator modulus v2: Standalone lean 4.36.0 formalization and
+zero-float exact verification suite for ARR-2026-1A7WS4SDF0894BPS. https://github.c
+om/lluiseriksson/fluctuation-operator-modulus-v2, 2026. MIT License, release tag
+v1.0.0.
+[4] Lluis Eriksson. Machine-checked cmp116 fluctuation reduction: Exact block-constraint
+elimination, corrected rank-localized gaussian bounds, and the interacting-hessian frontier.
+AIRR.SCIENCE Record ARR-2026-151JHERTA88SSBWJ, https://airr.science/papers/
+ARR-2026-151JHERTA88SSBWJ/, 2026.
+[5] Lluis Eriksson. The measure the spectral results were about: a machine-checked transfer
+bridge for the spatial Z2 slice. AIRR.SCIENCE Record ARR-2026-2TTA0WSQBT89X964, https:
+//airr.science/papers/ARR-2026-2TTA0WSQBT89X964/, 2026.
+[6] Lluis Eriksson. The rate without the extent: a machine-checked uniform spectral modulus
+for the decoupled Z2 slice. AIRR.SCIENCE Record ARR-2026-3EXXMXJD119J1R6R, https:
+//airr.science/papers/ARR-2026-3EXXMXJD119J1R6R/, 2026.
+[7] Lluis Eriksson. Strict but not uniform: a machine-checked spectral gap at every finite
+extent of the coupled slice. AIRR.SCIENCE Record ARR-2026-1A608PTGTC9XX9JZ, https:
+//airr.science/papers/ARR-2026-1A608PTGTC9XX9JZ/, 2026.
+[8] Lluis Eriksson. The vacuum was never absent: A machine-checked perron theorem for strictly
+positive kernels, and the coupled-slice vacuum at every spatial extent. AIRR.SCIENCE
+Record ARR-2026-2YDE42KFDY8Y3AA0, https://airr.science/papers/ARR-2026-2YDE4
+2KFDY8Y3AA0/, 2026.
+[9] Roger A. Horn and Charles R. Johnson. Matrix Analysis. Cambridge University Press, 2nd
+edition, 2013.
+[10] Arthur Jaffe and Edward Witten. Quantum Yang–Mills theory. Clay Mathematics Institute
+Millennium Prize Problem Description, 2000.
+18
+
+[11] Bruria Kaufman. Crystal statistics. II. Partition function evaluated by spinor analysis.
+Physical Review, 76(8):1232–1243, 1949.
+[12] Lars Onsager. Crystal statistics. I. A two-dimensional model with an order-disorder transition.
+Physical Review, 65(3–4):117–149, 1944.
+[13] Eugene Seneta. Non-negative Matrices and Markov Chains. Springer, 2nd edition, 1981.
+[14] Barry Simon. The Statistical Mechanics of Lattice Gases, Volume I. Princeton University
+Press, 1993.
+
+19
+
+
